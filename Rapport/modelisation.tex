@@ -272,29 +272,23 @@ Aucune affectation de passage en cours ou future & & &F&T\\
   \item \textsf{BiLOCAL} (façade du système) — frontière, pas d'attribut métier
 
   %--- Employés
-  \item \textsf{Employé} — id:UUID, nom:Texte, prénom:Texte, email:Texte, dateEmbauche:Date, dateFinContrat:Date?, fonction:\textsf{Fonction}
-    \begin{compactitem}
-      \item \textsf{EmployéPermanent} $\triangleleft$ \textsf{Employé}  % sous-classe
-      \item \textsf{EmployéNonPermanent} $\triangleleft$ \textsf{Employé}  % sous-classe
-    \end{compactitem}
+  \item \textsf{Employé} — id:String, nom:String, prénom:String, dateEmbauche:Date, dateFinContrat:Date?, fonction:\textsf{Fonction},type:\textsf{TypePlace}
 
   %--- Sites & Bureaux
-  \item \textsf{Site} — id:UUID, nom:Texte
-  \item \textsf{Bureau} — id:UUID, code:Texte, typeOccupant:\textsf{TypeOccupant}, nbPlacesFixes:Entier, nbPlacesPassage:Entier
+  \item \textsf{Site} — id:String, nom:String
+  \item \textsf{Bureau} — id:String, nbPlacesFixes:Entier, nbPlacesPassage:Entier
 
   %--- Places (spécialisées)
-  \item \textsf{Place} — id:UUID, etiquette:Texte
-    \begin{compactitem}
-      \item \textsf{PlaceFixe} $\triangleleft$ \textsf{Place}
-      \item \textsf{PlacePassage} $\triangleleft$ \textsf{Place}
-    \end{compactitem}
+  \item \textsf{Place} — id:String, etiquette:String, type:\textsf{TypePlace}
+  
 
   %--- Affectations (le type est déduit de la sous-classe de Place)
-  \item \textsf{Affectation} — id:UUID, dateDebut:Date, dateFin:Date?
+  \item \textsf{Affectation} — id:String, dateDebut:Date, dateFin:Date
 
   %--- Énumérations
   \item \textsf{\textless\textless enum\textgreater\textgreater~Fonction} — \{dirDept, dirAdjoint, assistanceGestion, enseignementRecherche, doctorat, postDoctorat, ingenierieRecherche, stage\}
   \item \textsf{\textless\textless enum\textgreater\textgreater~TypeOccupant} — \{permanent, nonPermanent\}
+  \item \textsf{\textless\textless enum\textgreater\textgreater~TypePlace} — \{fixe, passage\}
 \end{compactitem}
 
 

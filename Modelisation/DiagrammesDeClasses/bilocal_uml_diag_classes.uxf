@@ -4,8 +4,8 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>70</x>
-      <y>161</y>
+      <x>231</x>
+      <y>119</y>
       <w>147</w>
       <h>42</h>
     </coordinates>
@@ -17,8 +17,8 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>105</x>
-      <y>385</y>
+      <x>35</x>
+      <y>336</y>
       <w>119</w>
       <h>98</h>
     </coordinates>
@@ -30,14 +30,15 @@
 -dateEmbauche:Date
 -dateFinContrat : Date
 -fonction: Fonction
+-type: TypeOccupant
 </panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>84</x>
-      <y>567</y>
+      <x>35</x>
+      <y>455</y>
       <w>196</w>
       <h>154</h>
     </coordinates>
@@ -60,24 +61,24 @@ Fonction
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>322</x>
-      <y>658</y>
+      <x>469</x>
+      <y>504</y>
       <w>112</w>
       <h>56</h>
     </coordinates>
     <panel_attributes>&lt;&lt;enum&gt;&gt;
-TypeOccupant
+TypePlace
 --
-+PERMANENT
-+NON_PERMANENT
++FIXE
++PASSAGE
 </panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>385</x>
-      <y>511</y>
+      <x>224</x>
+      <y>350</y>
       <w>140</w>
       <h>77</h>
     </coordinates>
@@ -91,8 +92,8 @@ TypeOccupant
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>77</x>
-      <y>259</y>
+      <x>35</x>
+      <y>196</y>
       <w>112</w>
       <h>49</h>
     </coordinates>
@@ -105,20 +106,8 @@ TypeOccupant
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>336</x>
-      <y>413</y>
-      <w>98</w>
-      <h>21</h>
-    </coordinates>
-    <panel_attributes>/PlaceFixe/
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>399</x>
-      <y>336</y>
+      <x>462</x>
+      <y>350</y>
       <w>112</w>
       <h>56</h>
     </coordinates>
@@ -126,26 +115,15 @@ TypeOccupant
 --
 -id: String
 -étiquette: String
+-type: TypePlace
 </panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>469</x>
-      <y>413</y>
-      <w>98</w>
-      <h>21</h>
-    </coordinates>
-    <panel_attributes>/PlacePassage/
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>280</x>
-      <y>168</y>
+      <x>294</x>
+      <y>189</y>
       <w>140</w>
       <h>77</h>
     </coordinates>
@@ -157,66 +135,73 @@ TypeOccupant
     <additional_attributes/>
   </element>
   <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>28</x>
-      <y>511</y>
-      <w>98</w>
-      <h>21</h>
-    </coordinates>
-    <panel_attributes>/Permanent/
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>168</x>
-      <y>511</y>
-      <w>98</w>
-      <h>21</h>
-    </coordinates>
-    <panel_attributes>/NonPermanent/
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
     <id>Relation</id>
     <coordinates>
-      <x>182</x>
-      <y>196</y>
-      <w>112</w>
-      <h>105</h>
+      <x>140</x>
+      <y>217</y>
+      <w>168</w>
+      <h>21</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;130.0;140.0;10.0</additional_attributes>
+    <additional_attributes>10.0;10.0;220.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>217</x>
-      <y>357</y>
-      <w>196</w>
-      <h>84</h>
+      <x>147</x>
+      <y>364</y>
+      <w>91</w>
+      <h>35</h>
     </coordinates>
     <panel_attributes>lt=-
-m1=0..n
-m2=0..1
-teaches to &gt;</panel_attributes>
-    <additional_attributes>10.0;100.0;260.0;10.0</additional_attributes>
+m1=1
+m2=0..*
+a &gt;</panel_attributes>
+    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>238</y>
-      <w>126</w>
-      <h>112</h>
+      <x>427</x>
+      <y>217</y>
+      <w>133</w>
+      <h>147</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+
+contient
+m1=0..*
+m2=1</panel_attributes>
+    <additional_attributes>110.0;190.0;110.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>357</x>
+      <y>364</y>
+      <w>119</w>
+      <h>35</h>
     </coordinates>
     <panel_attributes>lt=-
-m1=0..n
-m2=0..1
-teaches to &gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;140.0;140.0</additional_attributes>
+m1=0..*
+m2=1
+&lt; est affectée par </panel_attributes>
+    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>308</x>
+      <y>504</y>
+      <w>112</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+TypeOccupant
+--
++PERMANENT
++NON_PERMANENT
+</panel_attributes>
+    <additional_attributes/>
   </element>
 </diagram>
