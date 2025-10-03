@@ -191,6 +191,74 @@ Nombre de jeux de test
 \caption{Cas d'utilisation <<~ajouter un employé permanent~>>.Le test 6 possède 5 jeux de test pour les 4 fonctions de non-permanents et pour une fonction inconnue.}
 \end{table}
 
+\begin{table}[htbp!]
+\begin{tabular}{|p{0.65\linewidth}|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Numéro de test} &1&2&3&4&5&6&7&8\\
+\hline\hline
+Identifiant bien formé ($\neq$ null $\land$ $\neq$ vide) &F&T&T&T&T&T&T&T\\
+\hline
+Nom bien formé ($\neq$ null $\land$ $\neq$ vide) & &F&T&T&T&T&T&T\\
+\hline
+Prénom bien formé ($\neq$ null $\land$ $\neq$ vide) & & &F&T&T&T&T&T\\
+\hline
+Date d’embauche $\neq$ null & & & &F&T&T&T&T\\
+\hline
+Date fin de contrat $\neq$ null & & & & &F&T&T&T\\
+\hline
+Date fin $\geq$ date embauche & & & & & &F&T&T\\
+\hline
+Fonction non-permanent bien formée ($\neq$ null $\land$ $\neq$ vide) & & & & & & &F&T\\
+\hline
+Fonction $\in$ \{ doctorat, post-doctorat, ingénierie recherche, stage \} & & & & & & & &F\\
+\hline\hline
+\textbf{Création acceptée} &F&F&F&F&F&F&F&T\\
+\hline\hline
+Nombre de jeux de test &2&2&2&1&1&2&1&1\\
+\hline
+\end{tabular}
+\caption{Cas d’utilisation «~ajouter un employé non-permanent~».}
+\end{table}
+
+
+\begin{table}[htbp!]
+\begin{tabular}{|p{0.65\linewidth}|c|c|c|c|}
+\hline
+\textbf{Numéro de test} &1&2&3&4\\
+\hline\hline
+Utilisateur connecté &F&T&T&T\\
+\hline
+Statut autorisé (permanent ou manager) & &F&T&T\\
+\hline
+Place fixe disponible sur le site & & &F&T\\
+\hline
+Demande conforme aux règles (manager: $\leq$1 fixe par site; sinon: aucune fixe existante) & & & &F/T\\
+\hline\hline
+\textbf{Réservation acceptée} &F&F&F&\textbf{= valeur de la ligne précédente}\\
+\hline
+\end{tabular}
+\caption{Cas d’utilisation «~réserver une place fixe~». La dernière condition encode les règles (manager vs permanent).}
+\end{table}
+
+
+\begin{table}[htbp!]
+\begin{tabular}{|p{0.65\linewidth}|c|c|c|c|}
+\hline
+\textbf{Numéro de test} &1&2&3&4\\
+\hline\hline
+Bureau existant &F&T&T&T\\
+\hline
+Aucune place fixe occupée & &F&T&T\\
+\hline
+Aucune affectation de passage en cours ou future & & &F&T\\
+\hline\hline
+\textbf{Restitution acceptée (suppression du bureau)} &F&F&F&T\\
+\hline
+\end{tabular}
+\caption{Cas d’utilisation «~rendre un bureau~» (stratégie S3).}
+\end{table}
+
+
 \newpage
 
 \section{Conception}
