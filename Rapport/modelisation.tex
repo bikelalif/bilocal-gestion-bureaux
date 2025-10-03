@@ -1,9 +1,9 @@
 \documentclass[11pt,article]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc} % caractères accentués en entrée, dans emacs
-\usepackage[french]{babel}
-\FrenchFootnotes
-\selectlanguage{french}
+\usepackage[english]{babel}
+%\FrenchFootnotes
+%\selectlanguage{english}
 \usepackage{a4wide} % possibilité d'utiliser toute la page a4
 % selon GUT#33, avril 2007, page 13, empagement
 % largeur des textes (ou justification) = 15cm
@@ -90,7 +90,7 @@
 
 \begin{figure}[h!]
 \begin{center}
-\includegraphics[scale=0.5]{../Modelisation/DiagrammesDeCasDUtilisation/bilocal_uml_diag_cas_utilisation}
+\includegraphics[scale=0.5]{../Modelisation/DiagrammesDeCasDUtilisation/bilocal_uml_diag_cas_utilisation.png}
 \caption{Diagramme de cas d’utilisation}
 \end{center}
 \label{umlet_diag_cas_utilisation}
@@ -201,10 +201,14 @@ Nombre de jeux de test
 
 À la suite d'un parcours des diagrammes de cas d'utilisation et d'une relecture de l'étude de cas, voici la liste de classes avec quelques attributs:
 \begin{compactitem}
-\item \textsf{BiLOCAL} (la façade),
-\item \textsf{Employé}~---~id, nom, prénom, dateEmbauche, dateFinContrat, fonction
-\item ...
+\item \textsf{BiLOCAL} (la façade)
+\item \textsf{Employé} --- id, nom, prénom, dateEmbauche, dateFinContrat, fonction
+\item \textsf{Site} --- id, nom
+\item \textsf{Bureau} --- id, code, typeOccupant, nbPlacesFixes, nbPlacesPassage
+\item \textsf{Place} --- id, etiquette, nature
+\item \textsf{Affectation} --- id, type, dateDebut, dateFin
 \end{compactitem}
+
 \newpage
 
 \subsection{Diagramme de classes}
@@ -213,7 +217,7 @@ Nombre de jeux de test
 
 \begin{figure}[h!]
 \begin{center}
-\includegraphics[scale=0.5]{../Modelisation/DiagrammesDeClasses/bilocal_uml_diag_classes}
+\includegraphics[scale=0.5]{../Modelisation/DiagrammesDeClasses/bilocal_uml_diag_classes.png}
 \caption{Diagramme de classes de la conception préliminaire}
 \end{center}
 \label{umlet_diag_classes}
@@ -242,7 +246,7 @@ Voici la description textuelle du cas d’utilisation « ajouter un employé per
 
 \begin{figure}[h!]
 \begin{center}
-\includegraphics[scale=0.4]{../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_permanent}
+\includegraphics[scale=0.4]{../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_permanent.png}
 \caption{Diagramme de séquence du cas d’utilisation « ajouter un employé permanent »}
 \end{center}
 \label{umlet_diag_sequences}
@@ -267,7 +271,7 @@ Voici la description textuelle du cas d’utilisation « ajouter un employé non
 
 \begin{figure}[h!]
 \begin{center}
-\includegraphics[scale=0.47]{../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_non_permanent}
+\includegraphics[scale=0.47]{../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_non_permanent.png}
 \caption{Diagramme de séquence du cas d’utilisation « ajouter un employé non-permanent »}
 \end{center}
 \label{umlet_diag_sequences}
