@@ -269,45 +269,35 @@ Aucune affectation de passage en cours ou future & & &F&T\\
 
 À la suite d'un parcours des diagrammes de cas d'utilisation et d'une relecture de l'étude de cas, voici la liste de classes avec quelques attributs:
 \begin{compactitem}
-  %--- Façade (déjà présente dans le .uxf)
-  \item \textsf{BiLOCAL} (façade du système)
+  \item \textsf{BiLOCAL} (façade du système) — frontière, pas d'attribut métier
+
+  %--- Employés
+  \item \textsf{Employé} — id:UUID, nom:Texte, prénom:Texte, email:Texte, dateEmbauche:Date, dateFinContrat:Date?, fonction:\textsf{Fonction}
     \begin{compactitem}
-      \item rôle : frontière du système (orchestrateur des UC), pas d’attributs métier
+      \item \textsf{EmployéPermanent} $\triangleleft$ \textsf{Employé}  % sous-classe
+      \item \textsf{EmployéNonPermanent} $\triangleleft$ \textsf{Employé}  % sous-classe
     \end{compactitem}
 
-  %--- Classe existante dans le .uxf (italique dans ton fichier)
-  \item \textsf{Employé} --- id:UUID, nom:Texte, prénom:Texte, email:Texte, dateEmbauche:Date, dateFinContrat:Date?, fonction:\textsf{Fonction}
+  %--- Sites & Bureaux
+  \item \textsf{Site} — id:UUID, nom:Texte
+  \item \textsf{Bureau} — id:UUID, code:Texte, typeOccupant:\textsf{TypeOccupant}, nbPlacesFixes:Entier, nbPlacesPassage:Entier
+
+  %--- Places (spécialisées)
+  \item \textsf{Place} — id:UUID, etiquette:Texte
     \begin{compactitem}
-      \item \emph{Remarque} : \textsf{Fonction} est une énumération existante ; dirDept/dirAdjoint $\Rightarrow$ manager
+      \item \textsf{PlaceFixe} $\triangleleft$ \textsf{Place}
+      \item \textsf{PlacePassage} $\triangleleft$ \textsf{Place}
     \end{compactitem}
 
-  %--- Nouvelles classes à conserver dans le diagramme de classes
-  \item \textsf{Site} --- id:UUID, nom:Texte
-    \begin{compactitem}
-      \item représente un lieu (ex. Site A, Site B)
-    \end{compactitem}
+  %--- Affectations (le type est déduit de la sous-classe de Place)
+  \item \textsf{Affectation} — id:UUID, dateDebut:Date, dateFin:Date?
 
-  \item \textsf{Bureau} --- id:UUID, code:Texte, typeOccupant:\textsf{TypeOccupant}, nbPlacesFixes:Entier, nbPlacesPassage:Entier
-    \begin{compactitem}
-      \item \emph{Remarque} : \textsf{TypeOccupant} est l’énumération déjà présente (permanent / nonPermanent)
-    \end{compactitem}
-
-  \item \textsf{Place} --- id:UUID, etiquette:Texte, nature:\{fixe, passage\}
-    \begin{compactitem}
-      \item une place appartient à un \textsf{Bureau} ; au plus une affectation active à un instant donné
-    \end{compactitem}
-
-  \item \textsf{Affectation} --- id:UUID, type:\{fixe, passage\}, dateDebut:Date, dateFin:Date?
-    \begin{compactitem}
-      \item relie un \textsf{Employé} à une \textsf{Place} pour une période (granularité : journée)
-      \item contraintes : dateDebut non passée ; dateFin optionnelle (période ouverte possible)
-    \end{compactitem}
-
-  %--- Énumérations déjà présentes (à garder)
-  \item \textsf{\textless\textless enum\textgreater\textgreater~Fonction} --- \{dirDept, dirAdjoint, assistanceGestion, enseignementRecherche, doctorat, postDoctorat, ingenierieRecherche, stage\}
-
-  \item \textsf{\textless\textless enum\textgreater\textgreater~TypeOccupant} --- \{permanent, nonPermanent\}
+  %--- Énumérations
+  \item \textsf{\textless\textless enum\textgreater\textgreater~Fonction} — \{dirDept, dirAdjoint, assistanceGestion, enseignementRecherche, doctorat, postDoctorat, ingenierieRecherche, stage\}
+  \item \textsf{\textless\textless enum\textgreater\textgreater~TypeOccupant} — \{permanent, nonPermanent\}
 \end{compactitem}
+
+
 
 
 \newpage
