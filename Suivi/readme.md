@@ -23,3 +23,16 @@ Denisse Munante
 Walid Bennaceur
 - Rien à commenter !
 
+# Suivi du lun. 06 oct. 2025 09:43:17
+Walid Bennaceur
+- [ ] Liaison acteurs – cas d’utilisation : Il n’y a qu’un seul lien entre chaque acteur et une boîte englobante regroupant plusieurs UC. En UML, chaque acteur doit être relié directement aux cas d’utilisation qu’il déclenche, pas au rectangle.  
+- [ ] Lien entre acteurs:  En UML, pour la généralisation entre acteurs, il faut utiliser une flèche pleine pointant vers l’acteur parent. Vérifiez le sens : ici, **Employé non permanent** et **Employé permanent** devraient hériter de **Employé**.
+- [ ] **Priorités** : elles ne sont pas indiquées (haute / moyenne / basse), alors que cela est attendu dans le TP.
+- [ ] Dans le rapport la liste des préconditions, postconditions et tables de décision n’est pas remplie.  
+- [ ] Concenrnant le diagramme de class, la classe `BiLOCAL` est isolée en haut sans attributs ni associations. 
+- [ ] Dans l'association `Bureau` – `Place`, la composition est correcte (`contient`), mais vous pouvez ajouter une multiplicité maximale explicite (ex. `1..6`) pour les places, en lien avec les règles métier vues précédemment.
+
+
+
+
+
