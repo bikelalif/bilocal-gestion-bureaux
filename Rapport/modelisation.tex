@@ -272,18 +272,18 @@ Aucune affectation de passage en cours ou future & & &F&T\\
   \item \textsf{BiLOCAL} (façade du système) — frontière, pas d'attribut métier
 
   %--- Employés
-  \item \textsf{Employé} — id:String, nom:String, prénom:String, dateEmbauche:Date, dateFinContrat:Date?, fonction:\textsf{Fonction},type:\textsf{TypePlace}
+  \item \textsf{Employé} — id:String, nom:String, prénom:String, dateEmbauche:Date, dateFinContrat:Date?, fonction:\textsf{Fonction},type:\textsf{TypeOccupant}
 
   %--- Sites & Bureaux
   \item \textsf{Site} — id:String, nom:String
-  \item \textsf{Bureau} — id:String, nbPlacesFixes:Entier, nbPlacesPassage:Entier
+  \item \textsf{Bureau} — id:String, nbPlacesFixes:Entier, nbPlacesPassage:Entier,type:\textsf{TypeOccupant}
 
   %--- Places (spécialisées)
   \item \textsf{Place} — id:String, etiquette:String, type:\textsf{TypePlace}
   
 
   %--- Affectations (le type est déduit de la sous-classe de Place)
-  \item \textsf{Affectation} — id:String, dateDebut:Date, dateFin:Date
+  \item \textsf{Affectation} — id:String, date
 
   %--- Énumérations
   \item \textsf{\textless\textless enum\textgreater\textgreater~Fonction} — \{dirDept, dirAdjoint, assistanceGestion, enseignementRecherche, doctorat, postDoctorat, ingenierieRecherche, stage\}
