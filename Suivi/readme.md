@@ -33,6 +33,8 @@ Walid Bennaceur
 - [ ] Dans l'association `Bureau` – `Place`, la composition est correcte (`contient`), mais vous pouvez ajouter une multiplicité maximale explicite (ex. `1..6`) pour les places, en lien avec les règles métier vues précédemment.
 
 
-
+# Suivi du lun. 20 oct. 2025 09:18:15
+Walid Bennaceur
+Rien à commenter !
 
 
