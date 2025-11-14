@@ -26,6 +26,7 @@ public class TestAjouterPermanent {
 		Assertions.assertThrows(ChaineDeCaracteresNullOuVide.class,
 				() -> systeme.ajouterPermanent(null, "nom1", "prenom1", Datutil.aujourdhui(),
 						Fonction.ENSEIGNEMENT_RECHERCHE.getNom()) ) ;
+				
 	}
 
 	@Test
