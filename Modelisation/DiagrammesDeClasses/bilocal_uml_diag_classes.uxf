@@ -163,21 +163,6 @@ a &gt;</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>469</x>
-      <y>231</y>
-      <w>133</w>
-      <h>147</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;-
-
-contient
-m1=1...6
-m2=1</panel_attributes>
-    <additional_attributes>110.0;190.0;110.0;10.0;10.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
       <x>399</x>
       <y>378</y>
       <w>119</w>
@@ -208,34 +193,49 @@ TypeOccupant
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>119</x>
-      <y>147</y>
-      <w>98</w>
-      <h>77</h>
+      <x>126</x>
+      <y>161</y>
+      <w>168</w>
+      <h>203</h>
     </coordinates>
-    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
-    <additional_attributes>10.0;90.0;10.0;10.0;120.0;10.0</additional_attributes>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>220.0;10.0;220.0;210.0;10.0;210.0;10.0;270.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>343</x>
       <y>147</y>
-      <w>77</w>
+      <w>84</w>
       <h>70</h>
     </coordinates>
-    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
-    <additional_attributes>90.0;80.0;90.0;10.0;10.0;10.0</additional_attributes>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;100.0;10.0;100.0;80.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>126</x>
-      <y>161</y>
-      <w>154</w>
-      <h>203</h>
+      <y>147</y>
+      <w>91</w>
+      <h>77</h>
     </coordinates>
-    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
-    <additional_attributes>10.0;270.0;10.0;190.0;200.0;190.0;200.0;10.0</additional_attributes>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>110.0;10.0;10.0;10.0;10.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>469</x>
+      <y>231</y>
+      <w>147</w>
+      <h>147</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+
+contient
+m2=1...6
+</panel_attributes>
+    <additional_attributes>10.0;10.0;130.0;10.0;130.0;190.0</additional_attributes>
   </element>
 </diagram>
