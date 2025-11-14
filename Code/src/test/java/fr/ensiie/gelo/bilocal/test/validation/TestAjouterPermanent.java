@@ -1,26 +1,20 @@
 package fr.ensiie.gelo.bilocal.test.validation;
-
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import fr.ensiie.gelo.bilocal.BeBiloc;
+import fr.ensiie.gelo.bilocal.BiLOCAL;
 import fr.ensiie.gelo.bilocal.Fonction;
 import fr.ensiie.gelo.bilocal.exception.OperationImpossible;
 import fr.ensiie.gelo.bilocal.exception.FonctionInconnue;
 import fr.ensiie.gelo.bilocal.exception.ChaineDeCaracteresNullOuVide;
 import fr.ensiie.gelo.bilocal.util.Datutil;
-
 public class TestAjouterPermanent {
-
-	private BeBiloc systeme;
-
-	@BeforeEach
-	public void setUp() {
-		systeme = new BeBiloc();
-	}
+    private BiLOCAL systeme;
+    @BeforeEach
+    public void setUp() {
+    systeme = new BiLOCAL();
+   }
 
 	@AfterEach
 	public void tearDown() {

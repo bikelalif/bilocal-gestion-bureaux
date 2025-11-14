@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import fr.ensiie.gelo.bilocal.exception.ChaineDeCaracteresNullOuVide;
@@ -14,7 +15,8 @@ import fr.ensiie.gelo.bilocal.util.Datutil;
  * Cette classe définit la façade du système.
  * 
  */
-public class BeBiloc {
+public class BiLOCAL {
+
 	/**
 	 * maximum de permanents dans un bureau de permanents.
 	 */
@@ -31,7 +33,7 @@ public class BeBiloc {
 	/**
 	 * construit la façade.
 	 */
-	public BeBiloc() {
+	public BiLOCAL() {
 		employes = new HashMap<>();
 		assert invariant();
 	}
@@ -183,5 +185,27 @@ public class BeBiloc {
 				.filter(e -> e.getFonction().getTypeFonction().equals(TypeFonction.NON_PERMANENT))
 				.map(Employe::toString).collect(Collectors.toList());
 	}
-
+	
+	/**
+	 * liste les employés dans une chaîne de caractères.
+	 * 
+	 * @return la chaîne de caractères à afficher.
+	 */
+	public String listerEmploye() {
+		return employes.values().stream()
+				.map(Employe::toString)
+				.collect(Collectors.joining("\n", "Liste des bureaux: [", "]"));
+	}
+	
+	/**
+	 * chercherEmploye cherche un Employe dans la liste des employés
+	 * 
+	 * @param identifiant de l'employé à chercher
+	 * @return l'employé correspondant au nom dans la collection
+	 */
+	private Optional<Employe> chercherEmploye(final String identifiant){
+		return employes.values().stream()
+				.filter(g -> g.getId().equals(identifiant))
+				.findFirst();
+	}
 }
