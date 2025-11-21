@@ -8,28 +8,20 @@ public enum TypeFonction {
 	/**
 	 * permanent.
 	 */
-	PERMANENT("permanent"),
+	PERMANENT,
 	/**
 	 * non-permanent.
 	 */
-	NON_PERMANENT("non-permanent");
-
-	/**
-	 * le nom à afficher.
-	 */
-	private final String nom;
-
-	/**
-	 * constructeur avec le nom.
-	 *
-	 * @param nom le nom du type de la fonction.
-	 */
-	TypeFonction(final String nom) {
-		this.nom = nom;
-	}
+	NON_PERMANENT;
 
 	@Override
 	public String toString() {
-		return nom;
+		switch (this) {
+			case PERMANENT:
+				return "permanent";
+			case NON_PERMANENT:
+				return "non-permanent";
+		}
+		throw new AssertionError("Valeur TypeFonction inconnue: " + this.name());
 	}
 }
