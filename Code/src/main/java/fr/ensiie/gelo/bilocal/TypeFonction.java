@@ -1,16 +1,15 @@
 package fr.ensiie.gelo.bilocal;
 
 /**
- * Cette énumération définit les types de fonctions des occupants des bureaux.
- * 
+ * Énumération définissant les catégories d'employés.
  */
 public enum TypeFonction {
 	/**
-	 * permanent.
+	 * Employé permanent (CDI) avec date d'embauche.
 	 */
 	PERMANENT,
 	/**
-	 * non-permanent.
+	 * Employé non-permanent (CDD) avec date d'embauche et date de fin de contrat.
 	 */
 	NON_PERMANENT;
 
