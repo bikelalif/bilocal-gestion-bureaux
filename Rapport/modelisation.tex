@@ -2,6 +2,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc} % caractères accentués en entrée, dans emacs
 \usepackage[english]{babel}
+\usepackage{float}
+
 %\FrenchFootnotes
 %\selectlanguage{english}
 \usepackage{a4wide} % possibilité d'utiliser toute la page a4
@@ -88,7 +90,7 @@
 
 {\color{red}\textbf{Le diagramme suivant est à compléter.}}\\
 
-\begin{figure}[h!]
+\begin{figure}[H]
 \begin{center}
 \includegraphics[scale=0.5]{../Modelisation/DiagrammesDeCasDUtilisation/bilocal_uml_diag_cas_utilisation.png}
 \caption{Diagramme de cas d’utilisation}
@@ -300,7 +302,7 @@ Aucune affectation de passage en cours ou future & & &F&T\\
 
 {\color{red}\textbf{Le diagramme de classes suivant est à compléter.}}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 \begin{center}
 \includegraphics[scale=0.5]{../Modelisation/DiagrammesDeClasses/bilocal_uml_diag_classes.png}
 \caption{Diagramme de classes de la conception préliminaire}
@@ -312,7 +314,6 @@ Aucune affectation de passage en cours ou future & & &F&T\\
 
 \subsection{Diagrammes de séquence}
 
-{\color{red}\textbf{La section est à compléter avec les diagrammes de séquence de vos cas d'utilisation les plus importants.}}
 
 Voici la description textuelle du cas d’utilisation « ajouter un employé permanent » :
 \begin{itemize}
@@ -329,7 +330,7 @@ Voici la description textuelle du cas d’utilisation « ajouter un employé per
 
 \end{itemize}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 \begin{center}
 \includegraphics[scale=0.4]{../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_permanent.png}
 \caption{Diagramme de séquence du cas d’utilisation « ajouter un employé permanent »}
@@ -337,7 +338,7 @@ Voici la description textuelle du cas d’utilisation « ajouter un employé per
 \label{umlet_diag_sequences}
 \end{figure}
 
-\newpage
+
 
 Voici la description textuelle du cas d’utilisation « ajouter un employé non permanent » :
 \begin{itemize}
@@ -354,7 +355,7 @@ Voici la description textuelle du cas d’utilisation « ajouter un employé non
 
 \end{itemize}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 \begin{center}
 \includegraphics[scale=0.47]{../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_non_permanent.png}
 \caption{Diagramme de séquence du cas d’utilisation « ajouter un employé non-permanent »}
@@ -362,7 +363,128 @@ Voici la description textuelle du cas d’utilisation « ajouter un employé non
 \label{umlet_diag_sequences}
 \end{figure}
 
+
+Voici la description textuelle du cas d’utilisation « ajouter un bureau » :
+\textbf{Arguments en entrée} : identifiant du bureau, identifiant du site, type de bureau
+(permanents ou non permanents), nombre de places fixes, nombre de places de passage.
+
+\textbf{Préconditions} :
+\begin{itemize}
+  \item identifiant du bureau bien formé (non null et non vide)
+  \item identifiant du site existant dans le système
+  \item typeBureau non null et $\in \{\text{PERMANENTS},\ \text{NON\_PERMANENTS}\}$
+  \item $nbPlacesFixes \geq 0$
+  \item $nbPlacesPassage \geq 0$
+  \item \textbf{contraintes structurelles} :
+    \begin{itemize}
+      \item si typeBureau = \textsf{PERMANENTS} :
+      \begin{itemize}
+        \item $nbPlacesFixes = 1$
+        \item $nbPlacesFixes + nbPlacesPassage \in \{1, 2\}$
+      \end{itemize}
+      \item si typeBureau = \textsf{NON\_PERMANENTS} :
+      \begin{itemize}
+        \item $nbPlacesFixes + nbPlacesPassage \leq 6$
+      \end{itemize}
+    \end{itemize}
+  \item identifiant de bureau unique
+\end{itemize}
+
+\textbf{Algorithme} :
+\begin{enumerate}
+  \item vérifier la validité de tous les arguments
+  \item vérifier que le site existe dans la collection des sites
+  \item vérifier qu’aucun bureau n’existe déjà avec le même identifiant
+  \item vérifier les contraintes liées au type du bureau :
+    \begin{itemize}
+      \item si \textsf{PERMANENTS} : une place fixe obligatoire, total de places égal à 1 ou 2
+      \item si \textsf{NON\_PERMANENTS} : nombre total de places inférieur ou égal à 6
+    \end{itemize}
+  \item rattacher le bureau au site via :
+  \begin{quote}
+    \texttt{site.ajouterBureau(bureau)}
+  \end{quote}
+  \item ajouter le bureau dans la collection interne des bureaux de \texttt{BiLOCAL}
+  \item créer $nbPlacesFixes$ objets \texttt{Place} de type \textsf{FIXE} et les ajouter au bureau
+  \item créer $nbPlacesPassage$ objets \texttt{Place} de type \textsf{PASSAGE} et les ajouter au bureau
+ 
+\end{enumerate}
+
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.4]{../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_bureau_non_permanent.png}
+\caption{Diagramme de séquence du cas d’utilisation « ajouter un bureau »}
+\end{center}
+\label{umlet_diag_sequences}
+\end{figure}
+
+
+
+Voici la description textuelle du cas d’utilisation « s'affecter une place fixe » :
+\textbf{Arguments en entrée} : place à affecter, date d’affectation.
+\textbf{Rappel de la précondition} :
+place non null
+$\land$ place de type \textsf{FIXE}
+$\land$ date d’affectation non null
+$\land$ place disponible à cette date (pas déjà affectée)
+\textbf{Algorithme} :
+\begin{enumerate}
+\item vérifier que la place est non null et que son type est \textsf{FIXE}
+\item vérifier que la date est bien formée (non null)
+\item vérifier via \texttt{place.estDisponible(date)} que la place est libre
+\item construire une nouvelle affectation avec :
+\quad id unique, employé courant, place, dateDébut = date, dateFin = null, dateAffectation = aujourd’hui
+\item ajouter cette affectation à la place
+(\texttt{place.ajouterAffectation(affectation)})
+\item ajouter cette affectation à l’employé
+(\texttt{employe.affectations.add(affectation)})
+
+
+\end{enumerate}
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.4]{../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_affecter_place_fixe.png}
+\caption{Diagramme de séquence du cas d’utilisation « affecter place fixe »}
+\end{center}
+\label{umlet_diag_sequences}
+\end{figure}
+
+
+Voici la description textuelle du cas d’utilisation « s'affecter une place de passage » :
+\textbf{Arguments en entrée} : place à affecter, date de début, date de fin.
+\textbf{Rappel de la précondition} :
+place non null
+$\land$ place de type \textsf{PASSAGE}
+$\land$ dates non nulles
+$\land$ dateFin $\geq$ dateDebut
+$\land$ place disponible sur la periode demandée
+\textbf{Algorithme} :
+\begin{enumerate}
+\item vérifier que la place est non null et de type \textsf{PASSAGE}
+\item vérifier que dateDebut et dateFin sont non nulles
+\item vérifier que dateFin $\geq$ dateDebut
+\item vérifier via \texttt{place.estDisponible(dateDebut, dateFin)} que la période est libre
+\item instancier une nouvelle affectation avec :
+\quad id unique, employé courant, place, dateDébut = dateDebut, dateFin = dateFin, dateAffectation = aujourd’hui
+\item ajouter cette affectation à la place
+(\texttt{place.ajouterAffectation(affectation)})
+\item ajouter cette affectation à l’employé
+(\texttt{employe.affectations.add(affectation)})
+\end{enumerate}
+
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.4]{../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_affecter_place_passage.png}
+\caption{Diagramme de séquence du cas d’utilisation « ajouter place de passage »}
+\end{center}
+\label{umlet_diag_sequences}
+\end{figure}
+
+
 \newpage
+
 
 \section{Fiche des classes}
 
@@ -370,32 +492,158 @@ Voici la description textuelle du cas d’utilisation « ajouter un employé non
     classes les plus importantes. La première fiche, celle de la
     façade, est aussi à compléter.}}
 
+
 \subsection{Classe \textsf{BiLOCAL}}
 
 \begin{center}
-\begin{longtable}{|p{15cm}|} 
+\begin{longtable}{|p{15cm}|}
 \hline
 \multicolumn{1}{|c|}{{\Large \textsf{BiLOCAL}}} \\
 \hline
-%\cmt{attributs}\\
-\cmt{attributs de classe}\\
-$-$ lesEmployés : collection de @Employé\\
+\cmt{attributs de classe} \\
+$-$ employes : Map<String, Employe> \\
+$-$ sites : Map<String, Site> \\
+$-$ bureaux : Map<String, Bureau> \\
 \hline
 \cmt{constructeur} \\
-$+$ BiLOCAL()\\
-\cmt{operations <<~cas d'utilisation~>>} \\
-$+$ ajouterPermanent(String id, String nom, String prenom, LocalDate dateEmbauche, String fonction) \\
-$+$ ajouterNonPermanent(String id, String nom, String prenom, LocalDate dateEmbauche, LocalDate dateFinContrat, String fonction) \\
-%\cmt{opérations de recherche} \\
-\hline  
-\end{longtable}%)
+$+$ BiLOCAL() \\
+\hline
+\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+$+$ ajouterPermanent(String id, String nom, String prenom, LocalDate dateEmbauche, Fonction fonction) : void \\
+$+$ ajouterNonPermanent(String id, String nom, String prenom, LocalDate dateEmbauche, LocalDate dateFinContrat, Fonction fonction) : void \\
+$+$ creerBureau(String id, Site site, TypeBureau type, int nbPlacesFixes, int nbPlacesPassage) : Bureau \\
+\hline
+\end{longtable}
 \end{center}
+
+\subsection{Classe \textsf{Employé}}
+
+\begin{center}
+\begin{longtable}{|p{15cm}|}
+\hline
+\multicolumn{1}{|c|}{{\Large \textsf{Employé}}} \\
+\hline
+\cmt{attributs de classe} \\
+$-$ id : String \\
+$-$ nom : String \\
+$-$ prenom : String \\
+$-$ dateEmbauche : LocalDate \\
+$-$ dateFinContrat : Optional<LocalDate> \\
+$-$ fonction : Fonction \\
+$-$ affectations : List<Affectation> \\
+\hline
+\cmt{constructeur} \\
+$+$ Employe(String id, String nom, String prenom, LocalDate dateEmbauche, Optional<LocalDate> dateFinContrat, Fonction fonction) \\
+\hline
+\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+$+$ affecterPlaceFixe(Place p, LocalDate date) : Affectation \\
+$+$ affecterPlacePassage(Place p, LocalDate dateDebut, LocalDate dateFin) : Affectation \\
+$+$ libererPlacePassage(Affectation a) : void \\
+$+$ changerNonPermanentVersPermanent(LocalDate dateEmbauche, Fonction fonction) : void \\
+\hline
+\end{longtable}
+\end{center}
+
+\subsection{Classe \textsf{Bureau}}
+
+\begin{center}
+\begin{longtable}{|p{15cm}|}
+\hline
+\multicolumn{1}{|c|}{{\Large \textsf{Bureau}}} \\
+\hline
+\cmt{attributs de classe} \\
+$-$ id : String \\
+$-$ typeBureau : TypeBureau \\
+$-$ nbPlacesFixes : int \\
+$-$ nbPlacesPassage : int \\
+$-$ places : List<Place> \\
+$-$ site : Site \\
+\hline
+\cmt{constructeur} \\
+$+$ Bureau(String id, TypeBureau type, int nbFixes, int nbPassage, Site site) \\
+\hline
+\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+$+$ modifierNombrePlaces(int nbFixes, int nbPassage) : void \\
+$+$ changerTypeBureau(TypeBureau type) : void \\
+\hline
+\end{longtable}
+\end{center}
+
+\subsection{Classe \textsf{Place}}
+
+\begin{center}
+\begin{longtable}{|p{15cm}|}
+\hline
+\multicolumn{1}{|c|}{{\Large \textsf{Place}}} \\
+\hline
+\cmt{attributs de classe} \\
+$-$ id : String \\
+$-$ typePlace : TypePlace \\
+$-$ bureau : Bureau \\
+$-$ affectations : List<Affectation> \\
+\hline
+\cmt{constructeur} \\
+$+$ Place(String id, TypePlace type, Bureau bureau) \\
+\hline
+\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+$+$ estDisponible(LocalDate date) : boolean \\
+$+$ estDisponible(LocalDate dateDebut, LocalDate dateFin) : boolean \\
+\hline
+\end{longtable}
+\end{center}
+
+\subsection{Classe \textsf{Affectation}}
+
+\begin{center}
+\begin{longtable}{|p{15cm}|}
+\hline
+\multicolumn{1}{|c|}{{\Large \textsf{Affectation}}} \\
+\hline
+\cmt{attributs de classe} \\
+$-$ id : String \\
+$-$ employe : Employe \\
+$-$ place : Place \\
+$-$ dateDebut : LocalDate \\
+$-$ dateFin : Optional<LocalDate> \\
+$-$ dateAffectation : LocalDate \\
+\hline
+\cmt{constructeur} \\
+$+$ Affectation(String id, Employe emp, Place place, LocalDate debut, Optional<LocalDate> fin, LocalDate dateAffect) \\
+\hline
+\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+$+$ cloturerPeriode(LocalDate dateFin) : void \\
+\hline
+\end{longtable}
+\end{center}
+
+\subsection{Classe \textsf{Site}}
+
+\begin{center}
+\begin{longtable}{|p{15cm}|}
+\hline
+\multicolumn{1}{|c|}{{\Large \textsf{Site}}} \\
+\hline
+\cmt{attributs de classe} \\
+$-$ id : String \\
+$-$ nom : String \\
+$-$ adresse : String \\
+$-$ bureaux : List<Bureau> \\
+\hline
+\cmt{constructeur} \\
+$+$ Site(String id, String nom, String adresse) \\
+\hline
+\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+$+$ ajouterBureau(Bureau b) : void \\
+\hline
+\end{longtable}
+\end{center}
+
 
 \newpage
 
 \section{Diagrammes de machine à états et invariants}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 \begin{center}
 \includegraphics[scale=0.4]{../Modelisation/DiagrammesDeMachineAEtats/bilocal_uml_diag_machine_a_etats_employe.png}
 \caption{Diagramme de machine à état pour la classe Employé}
@@ -403,7 +651,7 @@ $+$ ajouterNonPermanent(String id, String nom, String prenom, LocalDate dateEmba
 
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[H]
 \begin{center}
 \includegraphics[scale=0.4]{../Modelisation/DiagrammesDeMachineAEtats/bilocal_uml_diag_machine_a_etats_bureau.png}
 \caption{Diagramme de machine à état pour la classe Bureau}
