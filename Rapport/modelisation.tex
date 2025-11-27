@@ -266,33 +266,69 @@ Aucune affectation de passage en cours ou future & & &F&T\\
 \section{Conception}
 
 \subsection{Liste des classes}
+{\color{red}\textbf{La liste des classes suivante est extraite du diagramme de classes.}}
 
-{\color{red}\textbf{La liste des classes suivante est à compléter.}}
-
-À la suite d'un parcours des diagrammes de cas d'utilisation et d'une relecture de l'étude de cas, voici la liste de classes avec quelques attributs:
+À la suite d'un parcours des diagrammes et d'une relecture de l'étude de cas, voici la liste des classes avec leurs attributs principaux :
 \begin{compactitem}
+
+  %--- Façade du système
   \item \textsf{BiLOCAL} (façade du système) — frontière, pas d'attribut métier
 
   %--- Employés
-  \item \textsf{Employé} — id:String, nom:String, prénom:String, dateEmbauche:Date, dateFinContrat:Date?, fonction:\textsf{Fonction},type:\textsf{TypeOccupant}
+  \item \textsf{Employé} —
+    id:String,
+    nom:String,
+    prénom:String,
+    dateEmbauche:LocalDate,
+    dateFinContrat:LocalDate?,
+    fonction:\textsf{Fonction}
 
   %--- Sites & Bureaux
-  \item \textsf{Site} — id:String, nom:String
-  \item \textsf{Bureau} — id:String, nbPlacesFixes:Entier, nbPlacesPassage:Entier,type:\textsf{TypeOccupant}
+  \item \textsf{Site} —
+    id:String,
+    nom:String,
+    adresse:String
 
-  %--- Places (spécialisées)
-  \item \textsf{Place} — id:String, etiquette:String, type:\textsf{TypePlace}
-  
+  \item \textsf{Bureau} —
+    id:String,
+    typeBureau:\textsf{TypeBureau},
+    nbPlacesFixes:int,
+    nbPlacesPassage:int
 
-  %--- Affectations (le type est déduit de la sous-classe de Place)
-  \item \textsf{Affectation} — id:String, date
+  %--- Places
+  \item \textsf{Place} —
+    id:String,
+    typePlace:\textsf{TypePlace},
+    bureau:Bureau
+
+  %--- Affectations
+  \item \textsf{Affectation} —
+    id:String,
+    dateDebut:LocalDate,
+    dateFin:LocalDate?,
+    dateAffectation:LocalDate
 
   %--- Énumérations
-  \item \textsf{\textless\textless enum\textgreater\textgreater~Fonction} — \{dirDept, dirAdjoint, assistanceGestion, enseignementRecherche, doctorat, postDoctorat, ingenierieRecherche, stage\}
-  \item \textsf{\textless\textless enum\textgreater\textgreater~TypeOccupant} — \{permanent, nonPermanent\}
-  \item \textsf{\textless\textless enum\textgreater\textgreater~TypePlace} — \{fixe, passage\}
-\end{compactitem}
+  \item \textsf{\textless\textless enum\textgreater\textgreater~Fonction} —
+    \{DIRECTION\_DEPARTEMENT,
+     DIRECTION\_ADJOINTE\_DEPARTEMENT,
+     ASSISTANCE\_GESTION,
+     ENSEIGNEMENT\_RECHERCHE,
+     DOCTORAT,
+     POST\_DOCTORAT,
+     INGENIERIE\_RECHERCHE,
+     STAGE\}
 
+  \item \textsf{\textless\textless enum\textgreater\textgreater~TypeFonction} —
+    \{PERMANENT, NON\_PERMANENT\}
+
+  \item \textsf{\textless\textless enum\textgreater\textgreater~TypePlace} —
+    \{FIXE, PASSAGE\}
+
+  \item \textsf{\textless\textless enum\textgreater\textgreater~TypeBureau} —
+    \{PERMANENTS, NON\_PERMANENTS\}
+
+\end{compactitem}
 
 
 
@@ -304,7 +340,7 @@ Aucune affectation de passage en cours ou future & & &F&T\\
 
 \begin{figure}[H]
 \begin{center}
-\includegraphics[scale=0.5]{../Modelisation/DiagrammesDeClasses/bilocal_uml_diag_classes.png}
+\includegraphics[scale=0.25]{../Modelisation/DiagrammesDeClasses/bilocal_uml_diag_classes.png}
 \caption{Diagramme de classes de la conception préliminaire}
 \end{center}
 \label{umlet_diag_classes}
