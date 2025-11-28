@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import fr.ensiie.gelo.bilocal.util.IntervalleDates;
+
 /**
  * Représente une place dans un bureau du système BiLOCAL.
  * 
@@ -164,30 +166,20 @@ public class Place {
 			return estDisponible(dateDebut);
 		}
 		
-		// Vérifier qu'aucune affectation ne chevauche la période demandée
+		// Créer l'intervalle de la période demandée
+		IntervalleDates periodeDemandee = new IntervalleDates(dateDebut, dateFin);
+		
+		// Vérifier qu'aucune affectation ne chevauche la période demandée (utilise IntervalleDates)
 		for (Affectation affectation : affectations) {
-			// Vérifier s'il y a un chevauchement avec la période [dateDebut, dateFin]
 			LocalDate affectationDebut = affectation.getDateDebut();
-			LocalDate affectationFin = null;
-			if (affectation.getDateFin() != null) {
-				affectationFin = affectation.getDateFin().get(); //DateFin est un optionnal car il peut être null d'ou le .get()
-			}
+			LocalDate affectationFin = affectation.getDateFin().orElse(LocalDate.MAX); // période ouverte = MAX
 			
-			// Cas 1 : l'affectation commence pendant la période demandée
-			if ((affectationDebut.isAfter(dateDebut) || affectationDebut.equals(dateDebut)) && (affectationDebut.isBefore(dateFin) || affectationDebut.equals(dateFin))) {
+			IntervalleDates periodeAffectation = new IntervalleDates(affectationDebut, affectationFin);
+			
+			// Vérifier s'il y a intersection entre les deux intervalles
+			if (IntervalleDates.intervallesDatesSIntersectent(periodeDemandee, periodeAffectation)
+				|| IntervalleDates.intervallesDatesSIntersectent(periodeAffectation, periodeDemandee)) {
 				return false;
-			}
-			
-			// Cas 2 : l'affectation se termine pendant la période demandée
-			if (affectationFin != null && (affectationFin.isAfter(dateDebut) || affectationFin.equals(dateDebut)) && (affectationFin.isBefore(dateFin) || affectationFin.equals(dateFin))) {
-				return false;
-			}
-			
-			// Cas 3 : l'affectation englobe toute la période demandée
-			if (affectationDebut.isBefore(dateDebut) || affectationDebut.equals(dateDebut)) {
-				if (affectationFin == null || affectationFin.isAfter(dateFin) || affectationFin.equals(dateFin)) {
-					return false;
-				}
 			}
 		}
 		

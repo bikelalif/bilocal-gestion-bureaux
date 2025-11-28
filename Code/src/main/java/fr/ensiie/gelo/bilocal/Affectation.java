@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import fr.ensiie.gelo.bilocal.exception.OperationImpossible;
+import fr.ensiie.gelo.bilocal.util.Datutil;
 
 /**
  * Représente une affectation d'un employé à une place dans le système BiLOCAL.
@@ -137,17 +138,17 @@ public class Affectation {
 	 * @throws OperationImpossible si les contraintes ne sont pas respectées
 	 */
 	public final void verifierContraintesTemporelles() throws OperationImpossible {
-		// Contrainte 1 : pas de rétro-affectation
+		// Contrainte 1 : pas de rétro-affectation (utilise Datutil)
 		// La date de début ne peut pas être antérieure à la date d'affectation
-		if (dateDebut.isBefore(dateAffectation)) {
+		if (Datutil.dateEstAvant(dateDebut, dateAffectation)) {
 			throw new OperationImpossible(
 				"la date de début (" + dateDebut + ") ne peut pas être antérieure " +
 				"à la date d'affectation (" + dateAffectation + ") : " +
 				"pas de rétro-affectation");
 		}
 		
-		// Contrainte 2 : cohérence des dates début/fin
-		if (dateFin != null && dateFin.isBefore(dateDebut)) {
+		// Contrainte 2 : cohérence des dates début/fin (utilise Datutil)
+		if (dateFin != null && Datutil.dateEstAvant(dateFin, dateDebut)) {
 			throw new OperationImpossible(
 				"la date de fin (" + dateFin + ") ne peut pas être antérieure " +
 				"à la date de début (" + dateDebut + ")");
@@ -241,8 +242,8 @@ public class Affectation {
 			throw new IllegalArgumentException("la date ne peut pas être null");
 		}
 		
-		// Vérifier que la date est >= dateDebut
-		if (date.isBefore(dateDebut)) {
+		// Vérifier que la date est >= dateDebut (utilise Datutil)
+		if (Datutil.dateEstAvant(date, dateDebut)) {
 			return false;
 		}
 		
@@ -251,8 +252,8 @@ public class Affectation {
 			return true;
 		}
 		
-		// Vérifier que la date est <= dateFin
-		return !date.isAfter(dateFin);
+		// Vérifier que la date est dans l'intervalle [dateDebut, dateFin] (utilise Datutil)
+		return Datutil.dateEstDansIntervalle(date, dateDebut, dateFin);
 	}
 	
 	/**
@@ -277,8 +278,8 @@ public class Affectation {
 			throw new OperationImpossible("la période est déjà clôturée (date fin = " + dateFin + ")");
 		}
 		
-		// Vérifier que la nouvelle date de fin est cohérente
-		if (nouvelleDateFin.isBefore(dateDebut)) {
+		// Vérifier que la nouvelle date de fin est cohérente (utilise Datutil)
+		if (Datutil.dateEstAvant(nouvelleDateFin, dateDebut)) {
 			throw new OperationImpossible(
 				"la date de fin (" + nouvelleDateFin + ") ne peut pas être antérieure " +
 				"à la date de début (" + dateDebut + ")");
@@ -301,15 +302,15 @@ public class Affectation {
 			throw new IllegalArgumentException("la nouvelle date de début ne peut pas être null");
 		}
 		
-		// Vérifier la contrainte de non rétro-affectation
-		if (nouvelleDateDebut.isBefore(dateAffectation)) {
+		// Vérifier la contrainte de non rétro-affectation (utilise Datutil)
+		if (Datutil.dateEstAvant(nouvelleDateDebut, dateAffectation)) {
 			throw new OperationImpossible(
 				"la date de début (" + nouvelleDateDebut + ") ne peut pas être antérieure " +
 				"à la date d'affectation (" + dateAffectation + ") : pas de rétro-affectation");
 		}
 		
-		// Vérifier la cohérence avec la date de fin si elle existe
-		if (dateFin != null && nouvelleDateDebut.isAfter(dateFin)) {
+		// Vérifier la cohérence avec la date de fin si elle existe (utilise Datutil)
+		if (dateFin != null && Datutil.dateEstAvant(dateFin, nouvelleDateDebut)) {
 			throw new OperationImpossible(
 				"la date de début (" + nouvelleDateDebut + ") ne peut pas être postérieure " +
 				"à la date de fin (" + dateFin + ")");
@@ -332,8 +333,8 @@ public class Affectation {
 			throw new OperationImpossible("seules les places de passage peuvent avoir leur date de fin modifiée");
 		}
 		
-		// Vérifier la cohérence avec la date de début si nouvelleDateFin n'est pas null
-		if (nouvelleDateFin != null && nouvelleDateFin.isBefore(dateDebut)) {
+		// Vérifier la cohérence avec la date de début si nouvelleDateFin n'est pas null (utilise Datutil)
+		if (nouvelleDateFin != null && Datutil.dateEstAvant(nouvelleDateFin, dateDebut)) {
 			throw new OperationImpossible(
 				"la date de fin (" + nouvelleDateFin + ") ne peut pas être antérieure " +
 				"à la date de début (" + dateDebut + ")");

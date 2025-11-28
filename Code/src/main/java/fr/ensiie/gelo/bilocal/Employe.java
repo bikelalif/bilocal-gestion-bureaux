@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import fr.ensiie.gelo.bilocal.exception.OperationImpossible;
+import fr.ensiie.gelo.bilocal.util.Datutil;
 
 public class Employe {
 	private final String id;
@@ -82,7 +83,7 @@ public class Employe {
 				&& !fonction.equals(Fonction.INGENIERIE_RECHERCHE) && !fonction.equals(Fonction.STAGE)) {
 			throw new IllegalArgumentException("erreur de fonction pour un non-permanent");
 		}
-		if (dateFinContrat.isBefore(dateEmbauche)) {
+		if (Datutil.dateEstAvant(dateFinContrat, dateEmbauche)) {
 			throw new IllegalArgumentException("la date de fin de contrat ne peut pas être avant la date d'embauche");
 		}
 		this.id = id;
