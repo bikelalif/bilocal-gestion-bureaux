@@ -353,18 +353,37 @@ Aucune affectation de passage en cours ou future & & &F&T\\
 
 Voici la description textuelle du cas d’utilisation « ajouter un employé permanent » :
 \begin{itemize}
- \item arguments en entrée : identifiant de l’employé, nom et prénom de l’employé, date d’embauche, fonction ;
- \item rappel de la précondition : identifiant de l’employé bien formé (non null et non vide) $\land$ nom bien formé (non null et non vide) $\land$ prénom bien formé (non null et non vide) $\land$ date d’embauche non null $\land$ fonction du permanent non null $\land$ fonction du permanent $\in$ \{direction département, direction adjointe département, assistance gestion, enseignement recherche\} $\land$ employé avec cet identifiant inexistant
- \item algorithme :
-\begin{enumerate}
- \item vérifier les arguments
- \item chercher un employé avec cet identifiant
- \item vérifier que l’employé est inexistant
- \item instancier l’employé 
- \item ajouter l’employé dans la collection des employés (non modélisé ici)
-\end{enumerate}
+  \item \textbf{arguments en entrée} :
+  identifiant de l’employé, nom de l’employé, prénom de l’employé,
+  date d’embauche, fonction ;
 
+  \item \textbf{rappel de la précondition} :
+  identifiant non null et non vide
+  $\land$ nom non null et non vide
+  $\land$ prénom non null et non vide
+  $\land$ date d’embauche non null
+  $\land$ fonction non null
+  $\land$ fonction du permanent $\in$
+    \{direction département, direction adjointe département,
+      assistance gestion, enseignement recherche\}
+  $\land$ employé avec cet identifiant inexistant ;
+
+  \item \textbf{algorithme} :
+  \begin{enumerate}
+    \item vérifier que tous les arguments sont bien formés
+      (non null, non vides, dates valides) ;
+    \item vérifier que la fonction correspond à un
+      \emph{type permanent} :
+      fonction.getTypeFonction() = PERMANENT ;
+    \item chercher un employé avec cet identifiant ;
+    \item vérifier que l’employé est inexistant ;
+    \item instancier l’employé permanent
+      (dateFinContrat = null) ;
+    \item ajouter l’employé dans la collection des employés.
+  \end{enumerate}
 \end{itemize}
+
+
 
 \begin{figure}[H]
 \begin{center}
@@ -378,18 +397,36 @@ Voici la description textuelle du cas d’utilisation « ajouter un employé per
 
 Voici la description textuelle du cas d’utilisation « ajouter un employé non permanent » :
 \begin{itemize}
- \item arguments en entrée : identifiant de l’employé, nom et prénom de l’employé, date d’embauche, fonction ;
- \item rappel de la précondition : identifiant de l’employé bien formé (non null et non vide) $\land$ nom bien formé (non null et non vide) $\land$ prénom bien formé (non null et non vide) $\land$ date d’embauche non null $\land$ date de fin de contrat non null $\land$ date de fin de contrat $\geq$ date d’embauche $\land$ fonction du non-permanent non null $\land$ fonction du non-permanent $\in$ \{doctorat, post-doctorat, ingénierie recherche, stage\} $\land$ employé avec cet identifiant inexistant
- \item algorithme :
-\begin{enumerate}
- \item vérifier les arguments
- \item chercher un employé avec cet identifiant
- \item vérifier que l’employé est inexistant
- \item instancier l’employé 
- \item ajouter l’employé dans la collection des employés (non modélisé ici)
-\end{enumerate}
+  \item \textbf{arguments en entrée} :
+  identifiant de l’employé, nom de l’employé, prénom de l’employé,
+  date d’embauche, date de fin de contrat, fonction ;
 
+  \item \textbf{rappel de la précondition} :
+  identifiant non null et non vide
+  $\land$ nom non null et non vide
+  $\land$ prénom non null et non vide
+  $\land$ date d’embauche non null
+  $\land$ date de fin de contrat non null
+  $\land$ fonction non null
+  $\land$ fonction du non permanent $\in$
+    \{doctorat, post-doctorat, ingénierie recherche, stage\}
+  $\land$ employé avec cet identifiant inexistant ;
+
+  \item \textbf{algorithme} :
+  \begin{enumerate}
+    \item vérifier que tous les arguments sont bien formés
+      (non null, non vides, dates valides) ;
+    \item vérifier que la fonction correspond à un
+      \emph{type non permanent} :
+      fonction.getTypeFonction() = NON\_PERMANENT ;
+    \item chercher un employé avec cet identifiant ;
+    \item vérifier que l’employé est inexistant ;
+    \item instancier l’employé non permanent
+      (avec dateFinContrat) ;
+    \item ajouter l’employé dans la collection interne des employés.
+  \end{enumerate}
 \end{itemize}
+
 
 \begin{figure}[H]
 \begin{center}

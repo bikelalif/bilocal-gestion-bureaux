@@ -1,25 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<diagram program="umlet" version="13.3">
-  <zoom_level>10</zoom_level>
-  <element>
-    <id>UMLGeneric</id>
-    <coordinates>
-      <x>740</x>
-      <y>500</y>
-      <w>100</w>
-      <h>50</h>
-    </coordinates>
-    <panel_attributes>&lt;&lt;new&gt;&gt;
-_:Permanent_</panel_attributes>
-    <additional_attributes/>
-  </element>
+<diagram program="umlet" version="15.1">
+  <zoom_level>6</zoom_level>
   <element>
     <id>UMLActor</id>
     <coordinates>
-      <x>100</x>
-      <y>30</y>
-      <w>120</w>
-      <h>100</h>
+      <x>24</x>
+      <y>18</y>
+      <w>72</w>
+      <h>66</h>
     </coordinates>
     <panel_attributes>Administrateur</panel_attributes>
     <additional_attributes/>
@@ -27,21 +15,21 @@ _:Permanent_</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>290</x>
-      <y>100</y>
-      <w>150</w>
-      <h>30</h>
+      <x>138</x>
+      <y>60</y>
+      <w>90</w>
+      <h>18</h>
     </coordinates>
-    <panel_attributes>_:BeBiloc_</panel_attributes>
+    <panel_attributes>_:Biloc_</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>150</x>
-      <y>120</y>
-      <w>30</w>
-      <h>60</h>
+      <x>54</x>
+      <y>72</y>
+      <w>18</w>
+      <h>36</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
@@ -49,10 +37,10 @@ _:Permanent_</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>120</y>
-      <w>30</w>
-      <h>70</h>
+      <x>174</x>
+      <y>72</y>
+      <w>18</w>
+      <h>42</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
@@ -60,10 +48,10 @@ _:Permanent_</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>150</x>
-      <y>160</y>
-      <w>20</w>
-      <h>570</h>
+      <x>54</x>
+      <y>96</y>
+      <w>12</w>
+      <h>342</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -71,10 +59,10 @@ _:Permanent_</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>350</x>
-      <y>170</y>
-      <w>20</w>
-      <h>550</h>
+      <x>174</x>
+      <y>102</y>
+      <w>12</w>
+      <h>330</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -82,10 +70,10 @@ _:Permanent_</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>780</x>
-      <y>550</y>
-      <w>20</w>
-      <h>80</h>
+      <x>438</x>
+      <y>294</y>
+      <w>12</w>
+      <h>48</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -93,83 +81,71 @@ _:Permanent_</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>50</x>
-      <y>150</y>
-      <w>430</w>
-      <h>40</h>
+      <x>0</x>
+      <y>90</y>
+      <w>246</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 ajouterPermanent(id,nom,prénom,dateEmbauche,fonction)</panel_attributes>
-    <additional_attributes>300.0;20.0;120.0;20.0</additional_attributes>
+    <additional_attributes>290.0;20.0;110.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>360</x>
-      <y>390</y>
-      <w>320</w>
-      <h>60</h>
+      <x>180</x>
+      <y>354</y>
+      <w>150</w>
+      <h>36</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-e = chercherEmployé(id):Employé</panel_attributes>
+employes.put(id,employe)</panel_attributes>
     <additional_attributes>10.0;40.0;60.0;40.0;60.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
-    <id>UMLFrame</id>
-    <coordinates>
-      <x>320</x>
-      <y>450</y>
-      <w>550</w>
-      <h>200</h>
-    </coordinates>
-    <panel_attributes>opt
---
-[e == null]</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
     <id>Relation</id>
     <coordinates>
-      <x>360</x>
-      <y>510</y>
-      <w>400</w>
-      <h>40</h>
+      <x>180</x>
+      <y>288</y>
+      <w>270</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-&lt;&lt;create(id,nom,prénom,dateEmbauche,fonction)&gt;&gt;</panel_attributes>
-    <additional_attributes>380.0;20.0;10.0;20.0</additional_attributes>
+new (id,nom,prénom,dateEmbauche,null,fonction)</panel_attributes>
+    <additional_attributes>430.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>360</x>
-      <y>590</y>
-      <w>440</w>
-      <h>40</h>
+      <x>180</x>
+      <y>318</y>
+      <w>270</w>
+      <h>30</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
+employe
 </panel_attributes>
-    <additional_attributes>10.0;20.0;420.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;430.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>160</x>
-      <y>680</y>
-      <w>210</w>
-      <h>40</h>
+      <x>60</x>
+      <y>408</y>
+      <w>126</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
-</panel_attributes>
+comfirmation</panel_attributes>
     <additional_attributes>10.0;20.0;190.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>150</x>
-      <y>720</y>
-      <w>30</w>
-      <h>60</h>
+      <x>54</x>
+      <y>432</y>
+      <w>18</w>
+      <h>36</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
@@ -177,10 +153,10 @@ e = chercherEmployé(id):Employé</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>710</y>
-      <w>30</w>
-      <h>70</h>
+      <x>174</x>
+      <y>426</y>
+      <w>18</w>
+      <h>42</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;50.0;10.0;10.0</additional_attributes>
@@ -188,21 +164,21 @@ e = chercherEmployé(id):Employé</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>780</x>
-      <y>620</y>
-      <w>30</w>
-      <h>110</h>
+      <x>438</x>
+      <y>336</y>
+      <w>18</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;90.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;220.0</additional_attributes>
   </element>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>280</x>
-      <y>210</y>
-      <w>630</w>
-      <h>480</h>
+      <x>132</x>
+      <y>126</y>
+      <w>444</w>
+      <h>324</h>
     </coordinates>
     <panel_attributes>opt
 --
@@ -212,17 +188,82 @@ prénom non null et non vide &amp;&amp; dateEmbauche non null
     <additional_attributes/>
   </element>
   <element>
-    <id>UMLFrame</id>
+    <id>UMLGeneric</id>
     <coordinates>
-      <x>300</x>
-      <y>320</y>
-      <w>590</w>
-      <h>350</h>
+      <x>294</x>
+      <y>60</y>
+      <w>90</w>
+      <h>18</h>
     </coordinates>
-    <panel_attributes>opt
---
-[fonction dans {direction département, direction adjointe département,
-assistance gestion, enseignement recherche}]</panel_attributes>
+    <panel_attributes>Fonction</panel_attributes>
     <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>336</x>
+      <y>72</y>
+      <w>18</w>
+      <h>390</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;630.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>342</x>
+      <y>174</y>
+      <w>12</w>
+      <h>48</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>180</x>
+      <y>168</y>
+      <w>174</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+getTypeFonction()</panel_attributes>
+    <additional_attributes>270.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>180</x>
+      <y>204</y>
+      <w>174</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.
+TypeFonction.PERMANENT</panel_attributes>
+    <additional_attributes>10.0;20.0;270.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>420</x>
+      <y>60</y>
+      <w>90</w>
+      <h>18</h>
+    </coordinates>
+    <panel_attributes>Employé</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>438</x>
+      <y>72</y>
+      <w>18</w>
+      <h>234</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;370.0</additional_attributes>
   </element>
 </diagram>

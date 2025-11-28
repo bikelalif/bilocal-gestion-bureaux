@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1764245564.78058 "/Users/Soni/Documents/tp/GELO/fise_gelo_25_26/Rapport/modelisation.tex" "modelisation.pdf" "modelisation" 1764245566.46185 0
+["pdflatex"] 1764324295.39246 "/Users/Soni/Documents/tp/GELO/fise_gelo_25_26/Rapport/modelisation.tex" "modelisation.pdf" "modelisation" 1764324296.99757 0
   "../Modelisation/DiagrammesDeCasDUtilisation/bilocal_uml_diag_cas_utilisation.png" 1764244736.06258 72166 b12e3a0faad2a0eaeed0fbde5719fd7a ""
   "../Modelisation/DiagrammesDeClasses/bilocal_uml_diag_classes.png" 1764244540.19092 244166 e8bfdba253e27d3019c6c5abff5b379d ""
   "../Modelisation/DiagrammesDeMachineAEtats/bilocal_uml_diag_machine_a_etats_bureau.png" 1763743408.70051 30131 3da5d008ba0d8731d723e36dd14f8b5b ""
@@ -7,9 +7,9 @@
   "../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_affecter_place_fixe.png" 1763751985.09588 42250 126eacaa2005f36b70337a6eecbec250 ""
   "../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_affecter_place_passage.png" 1763751799.98703 43291 4aa4439f3d5d42692cda7a5140327907 ""
   "../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_bureau_non_permanent.png" 1763743565.71057 83382 e17d51a4c1060840ab3aca210c4d6698 ""
-  "../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_non_permanent.png" 1763716584.71842 42220 0ddc643f6f5d08b0cac7b447d01266c4 ""
-  "../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_permanent.png" 1763716584.71968 42908 b0caabf1c9eb95453a78d535f8f9e8a3 ""
-  "/Users/Soni/Documents/tp/GELO/fise_gelo_25_26/Rapport/modelisation.tex" 1764245565.0287 24835 c2b9abe1f7eafcd015798d37518ecd46 ""
+  "../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_non_permanent.png" 1764324021.93013 44752 40943bfaa3d4b68e6c3802b1554a8bce ""
+  "../Modelisation/DiagrammesDeSequence/bilocal_uml_diag_sequence_ajouter_permanent.png" 1764323662.68474 44432 139697abc90f867b0f5d3ada4dacd176 ""
+  "/Users/Soni/Documents/tp/GELO/fise_gelo_25_26/Rapport/modelisation.tex" 1764324295.62969 25317 359c27556f8b27eacff6cf5635c1e3b4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -124,9 +124,9 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1746809320 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1746809082 3345738 56ab096cef87a7438adf18b19c54d100 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "modelisation.aux" 1764245566.21811 5396 74af3dfac52c65fc0bb17ff2318dbc7f "pdflatex"
-  "modelisation.tex" 1764245565.0287 24835 c2b9abe1f7eafcd015798d37518ecd46 ""
-  "modelisation.toc" 1764245566.21957 1508 6f5b2f744b74d9af1d9bc01971b3eb07 "pdflatex"
+  "modelisation.aux" 1764324296.76855 5398 36c53af6e83eaf3d948a52d3626bd568 "pdflatex"
+  "modelisation.tex" 1764324295.62969 25317 359c27556f8b27eacff6cf5635c1e3b4 ""
+  "modelisation.toc" 1764324296.77012 1508 6e15b5df948a33bd07f0bbeb9cfeeb4b "pdflatex"
   (generated)
   "modelisation.aux"
   "modelisation.log"
