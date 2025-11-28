@@ -226,21 +226,18 @@ public class BiLOCAL {
 	}
 
 	/**
-	 * ajouter un employé permanent.
+	 * Ajouter un employé permanent.
 	 * 
 	 * @param id           l'identifiant.
 	 * @param nom          le nom.
 	 * @param prenom       le prénom.
 	 * @param dateEmbauche la date d'embauche.
 	 * @param fonction     la fonction de permanent.
-	 * @throws ChaineDeCaracteresNullOuVide l'identifiant du bureau ou le nom de la
-	 *                                      fonction est null ou vide.
-	 * @throws DateEmbaucheNull             la date d'embauche est null.
-	 * @throws FonctionInconnue             la fonction est null.
-	 * @throws EmployeDejaExistant          l'employé avec cet identifiant existe
-	 *                                      déjà.
-	 * @throws FonctionNonAdaptee           la fonction n'est pas une fonction de
-	 *                                      permanent.
+	 * @throws ChaineDeCaracteresNullOuVide si l'identifiant, le nom, le prénom
+	 *                                      ou la fonction est null ou vide.
+	 * @throws OperationImpossible          si la date d'embauche est null,
+	 *                                      si l'employé existe déjà,
+	 *                                      ou si la fonction n'est pas adaptée.
 	 */
 	public void ajouterPermanent(final String id, final String nom, final String prenom, final LocalDate dateEmbauche,
 			final String fonction) throws OperationImpossible, ChaineDeCaracteresNullOuVide {
@@ -280,26 +277,21 @@ public class BiLOCAL {
 	}
 
 	/**
-	 * ajouter un employé non-permanent.
+	 * Ajouter un employé non-permanent.
 	 * 
 	 * @param id             l'identifiant.
 	 * @param nom            le nom.
 	 * @param prenom         le prénom.
 	 * @param dateEmbauche   la date d'embauche.
 	 * @param dateFinContrat la date de fin de contrat.
-	 * @param fonction       la fonction de permanent.
-	 * @throws ChaineDeCaracteresNullOuVide       l'identifiant du bureau ou le nom
-	 *                                            de la fonction est null ou vide.
-	 * @throws DateEmbaucheNull                   la date d'embauche est null.
-	 * @throws DateFinContratNull                 la date de fin de contrat est
-	 *                                            null.
-	 * @throws DateFinContratNonApresDateEmbauche la date de fin de contrat n'est
-	 *                                            pas après la date d'embauche.
-	 * @throws FonctionInconnue                   la fonction est null.
-	 * @throws EmployeDejaExistant                l'employé avec cet identifiant
-	 *                                            existe déjà.
-	 * @throws FonctionNonAdaptee                 la fonction n'est pas adaptée à un
-	 *                                            non-permanent.
+	 * @param fonction       la fonction de non-permanent.
+	 * @throws ChaineDeCaracteresNullOuVide si l'identifiant, le nom, le prénom
+	 *                                      ou la fonction est null ou vide.
+	 * @throws OperationImpossible          si la date d'embauche est null,
+	 *                                      si la date de fin de contrat est null,
+	 *                                      si la date de fin n'est pas après l'embauche,
+	 *                                      si l'employé existe déjà,
+	 *                                      ou si la fonction n'est pas adaptée.
 	 */
 	public void ajouterNonPermanent(final String id, final String nom, final String prenom,
 			final LocalDate dateEmbauche, final LocalDate dateFinContrat, final String fonction)
@@ -407,11 +399,7 @@ public class BiLOCAL {
 		sb.append("]");
 		return sb.toString();
 	}
-	
-	// ========================================================================
-	// GESTION DES AFFECTATIONS
-	// ========================================================================
-	
+
 	/**
 	 * Recherche une place par son identifiant dans tous les sites.
 	 * 
