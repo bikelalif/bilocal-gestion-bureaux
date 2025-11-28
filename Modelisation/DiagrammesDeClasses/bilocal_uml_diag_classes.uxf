@@ -1,70 +1,112 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <diagram program="umlet" version="15.1">
-  <zoom_level>7</zoom_level>
+  <zoom_level>4</zoom_level>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>203</x>
-      <y>126</y>
-      <w>147</w>
-      <h>42</h>
+      <x>312</x>
+      <y>180</y>
+      <w>256</w>
+      <h>164</h>
     </coordinates>
-    <panel_attributes>BiLOCAL
+    <panel_attributes>Façade BiLOCAL
 --
-</panel_attributes>
+employes: Map&lt;String, Employe&gt;
+sites: Map&lt;String, Site&gt;
+bureaux: Map&lt;String, Bureau&gt;
+
+--
+' Gestion employés
++ ajouterPermanent(id, nom, prenom, dateEmbauche, fonction): void
++ ajouterNonPermanent(id, nom, prenom, dateEmbauche, dateFinContrat, fonction): void
++ listerEmployes(): List&lt;String&gt;
++ listerEmployesPermanents(): List&lt;String&gt;
++ listerEmployesNonPermanents(): List&lt;String&gt;
++ consulterEmploye(id): Employe
++ changerNonPermanentVersPermanent(id, dateEmbauche, fonction): void
+--
+' Gestion bureaux
++ creerBureau(id, site, typeBureau, nbPlacesFixes, nbPlacesPassage): Bureau
++ modifierBureau(id, nbPlacesFixes, nbPlacesPassage): void
++ changerTypeBureau(id, typeBureau): void
++ listerBureaux(): List&lt;String&gt;
++ listerBureauxParSite(siteId): List&lt;String&gt;
++ listerBureauxParType(typeBureau): List&lt;String&gt;
+--
+' Gestion sites
++ creerSite(id, nom, adresse): Site
++ listerSites(): List&lt;String&gt;</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>77</x>
-      <y>350</y>
-      <w>119</w>
-      <h>98</h>
+      <x>52</x>
+      <y>300</y>
+      <w>212</w>
+      <h>172</h>
     </coordinates>
     <panel_attributes>/Employé/
 --
--id:String
--nom:String
--prénom:String
--dateEmbauche:Date
--dateFinContrat : Date
--fonction: Fonction
--type: TypeOccupant
-</panel_attributes>
+- id: String
+- nom: String
+- prenom: String
+- dateEmbauche: LocalDate
+- dateFinContrat: Optional&lt;LocalDate&gt;
+- fonction: Fonction
+- affectations: List&lt;Affectation&gt;
+--
++ getId(): String
++ getNom(): String
++ getPrenom(): String
++ getDateEmbauche(): LocalDate
++ getDateFinContrat(): Optional&lt;LocalDate&gt;
++ getFonction(): Fonction
++ getTypeFonction(): TypeFonction
++ getAffectations(): List&lt;Affectation&gt;
+--
+' Opérations employé
++ affecterPlaceFixe(place, date): Affectation
++ affecterPlacePassage(place, dateDebut, dateFin): Affectation
++ libererPlacePassage(affectation): void
++ consulterMesAffectations(): List&lt;Affectation&gt;
++ consulterMesBureaux(): List&lt;Bureau&gt;
++ verifierDisponibilite(site, date): List&lt;Place&gt;
+--
++ changerNonPermanentVersPermanent(dateEmbauche, fonction): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>77</x>
-      <y>469</y>
-      <w>196</w>
-      <h>154</h>
+      <x>164</x>
+      <y>504</y>
+      <w>112</w>
+      <h>88</h>
     </coordinates>
     <panel_attributes>&lt;&lt;enum&gt;&gt;
 Fonction
 --
-+DIRECTION_DÉPARTEMENT
-+DIRECTION_ADJOINTE_DÉPARTEMENT
-+ASSISTANCE_GESTION
-+ENSEIGNEMENT_RECHERCHE
-+DOCTORAT
-+POST_DOCTORAT
-+INGÉNIERIE_DE_RECHERCHE
-+STAGE
+DIRECTION_DEPARTEMENT
+DIRECTION_ADJOINTE_DEPARTEMENT
+ASSISTANCE_GESTION
+ENSEIGNEMENT_RECHERCHE
+DOCTORAT
+POST_DOCTORAT
+INGENIERIE_RECHERCHE
+STAGE
 --
--Fonction(String n, TypeFonction tf)
-+getTypeFonction(): TypeFonction</panel_attributes>
++ getNom(): String
++ getTypeFonction(): TypeFonction</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>511</x>
-      <y>518</y>
-      <w>112</w>
-      <h>56</h>
+      <x>476</x>
+      <y>560</y>
+      <w>64</w>
+      <h>32</h>
     </coordinates>
     <panel_attributes>&lt;&lt;enum&gt;&gt;
 TypePlace
@@ -77,113 +119,166 @@ TypePlace
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>266</x>
-      <y>364</y>
+      <x>336</x>
+      <y>404</y>
       <w>140</w>
-      <h>77</h>
+      <h>116</h>
     </coordinates>
     <panel_attributes>/Affectation/
 --
--id: String
--date : Date
-</panel_attributes>
+- id: String
+- employe: Employe
+- place: Place
+- dateDebut: LocalDate
+- dateFin: Optional&lt;LocalDate&gt;
+- dateAffectation: LocalDate
+--
++ getId(): String
++ getEmploye(): Employe
++ getPlace(): Place
++ getDateDebut(): LocalDate
++ getDateFin(): Optional&lt;LocalDate&gt;
++ getDateAffectation(): LocalDate
+--
++ estActive(date): boolean
++ cloturerPeriode(dateFin): void
++ verifierContraintesTemporelles(): boolean</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>77</x>
-      <y>210</y>
-      <w>112</w>
-      <h>49</h>
+      <x>128</x>
+      <y>116</y>
+      <w>140</w>
+      <h>80</h>
     </coordinates>
     <panel_attributes>/Site/
 --
--id: String
--nom: String</panel_attributes>
+- id: String
+- nom: String
+- adresse: String
+- bureaux: List&lt;Bureau&gt;
+--
++ getId(): String
++ getNom(): String
++ getAdresse(): String
++ getBureaux(): List&lt;Bureau&gt;
++ ajouterBureau(bureau): void
++ getBureauxDisponibles(date): List&lt;Bureau&gt;</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>504</x>
-      <y>364</y>
-      <w>112</w>
-      <h>56</h>
+      <x>516</x>
+      <y>404</y>
+      <w>164</w>
+      <h>96</h>
     </coordinates>
     <panel_attributes>/Place/
 --
--id: String
--étiquette: String
--type: TypePlace
-</panel_attributes>
+- id: String
+- typePlace: TypePlace
+- bureau: Bureau
+- affectations: List&lt;Affectation&gt;
+--
++ getId(): String
++ getTypePlace(): TypePlace
++ getBureau(): Bureau
++ getAffectations(): List&lt;Affectation&gt;
+--
++ estDisponible(date): boolean
++ estDisponible(dateDebut, dateFin): boolean
++ ajouterAffectation(affectation): void
++ retirerAffectation(affectation): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>336</x>
-      <y>203</y>
-      <w>140</w>
-      <h>77</h>
+      <x>608</x>
+      <y>88</y>
+      <w>152</w>
+      <h>120</h>
     </coordinates>
     <panel_attributes>/Bureau/
 --
--id: String
--nbPlacesFixes: Entier
--nbPlacesPassage: Entier 
--type: TypeOccupant</panel_attributes>
+- id: String
+- typeBureau: TypeBureau
+- nbPlacesFixes: int
+- nbPlacesPassage: int
+- places: List&lt;Place&gt;
+- site: Site
+--
++ getId(): String
++ getTypeBureau(): TypeBureau
++ getNbPlacesFixes(): int
++ getNbPlacesPassage(): int
++ getPlaces(): List&lt;Place&gt;
++ getSite(): Site
+--
++ modifierNombrePlaces(nbFixes, nbPassage): void
++ changerTypeBureau(typeBureau): void
++ getPlacesDisponibles(date, typePlace): List&lt;Place&gt;
++ verifierContraintes(): boolean</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>182</x>
-      <y>231</y>
-      <w>168</w>
-      <h>21</h>
+      <x>264</x>
+      <y>152</y>
+      <w>352</w>
+      <h>24</h>
     </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;220.0;10.0</additional_attributes>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+
+m1=1
+m2=0..*
+
+contient</panel_attributes>
+    <additional_attributes>10.0;20.0;860.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>189</x>
-      <y>378</y>
-      <w>91</w>
-      <h>35</h>
+      <x>260</x>
+      <y>412</y>
+      <w>84</w>
+      <h>20</h>
     </coordinates>
     <panel_attributes>lt=-
 m1=1
 m2=0..*
-a &gt;</panel_attributes>
-    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
+
+possède &gt;</panel_attributes>
+    <additional_attributes>10.0;20.0;190.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>399</x>
-      <y>378</y>
-      <w>119</w>
-      <h>35</h>
+      <x>472</x>
+      <y>412</y>
+      <w>52</w>
+      <h>20</h>
     </coordinates>
     <panel_attributes>lt=-
-m1=0..*
+m1=*
 m2=1
-&lt; est affectée par </panel_attributes>
-    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
+ occupe &gt;</panel_attributes>
+    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>350</x>
-      <y>518</y>
-      <w>112</w>
-      <h>56</h>
+      <x>304</x>
+      <y>560</y>
+      <w>64</w>
+      <h>32</h>
     </coordinates>
     <panel_attributes>&lt;&lt;enum&gt;&gt;
-TypeOccupant
+TypeBureau
 --
 +PERMANENT
 +NON_PERMANENT
@@ -193,49 +288,78 @@ TypeOccupant
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>126</x>
-      <y>161</y>
-      <w>168</w>
-      <h>203</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
-    <additional_attributes>220.0;10.0;220.0;210.0;10.0;210.0;10.0;270.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>343</x>
-      <y>147</y>
-      <w>84</w>
-      <h>70</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;100.0;10.0;100.0;80.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>126</x>
-      <y>147</y>
-      <w>91</w>
-      <h>77</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
-    <additional_attributes>110.0;10.0;10.0;10.0;10.0;90.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>469</x>
-      <y>231</y>
-      <w>147</w>
-      <h>147</h>
+      <x>564</x>
+      <y>192</y>
+      <w>52</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 
+m2=0..*
+
+gère</panel_attributes>
+    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>188</x>
+      <y>192</y>
+      <w>132</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+
+m2=2
+
+gère</panel_attributes>
+    <additional_attributes>310.0;130.0;10.0;130.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>644</x>
+      <y>204</y>
+      <w>84</w>
+      <h>208</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
 contient
 m2=1...6
 </panel_attributes>
-    <additional_attributes>10.0;10.0;130.0;10.0;130.0;190.0</additional_attributes>
+    <additional_attributes>140.0;10.0;140.0;360.0;10.0;360.0;10.0;500.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>392</x>
+      <y>560</y>
+      <w>64</w>
+      <h>32</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+TypeFonction
+--
++PERMANENT
++NON_PERMANENT
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>260</x>
+      <y>328</y>
+      <w>60</w>
+      <h>32</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+
+
+m2=0..*
+
+gère</panel_attributes>
+    <additional_attributes>130.0;20.0;10.0;20.0</additional_attributes>
   </element>
 </diagram>
