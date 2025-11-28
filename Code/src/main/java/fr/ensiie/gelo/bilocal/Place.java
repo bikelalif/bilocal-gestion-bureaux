@@ -75,7 +75,7 @@ public class Place {
 	 * 
 	 * @return true si l'invariant est respecté
 	 */
-	public boolean invariant() {
+	public final boolean invariant() {
 		return id != null && !id.equals("") 
 			&& typePlace != null 
 			&& bureau != null

@@ -99,24 +99,25 @@ public enum Fonction {
 	 * @throws FonctionInconnue la fonction est inconnue.
 	 */
 	public static Fonction getFonction(final String nom) throws FonctionInconnue {
-		if ("direction de département".equals(nom)) {
-			return DIRECTION_DEPARTEMENT;
-		} else if ("direction adjointe de département".equals(nom)) {
-			return DIRECTION_ADJOINTE_DEPARTEMENT;
-		} else if ("assistance de gestion".equals(nom)) {
-			return ASSISTANCE_GESTION;
-		} else if ("enseignement recherche".equals(nom)) {
-			return ENSEIGNEMENT_RECHERCHE;
-		} else if ("post-doctorat".equals(nom)) {
-			return POST_DOCTORAT;
-		} else if ("doctorat".equals(nom)) {
-			return DOCTORAT;
-		} else if ("ingénierie recherche".equals(nom)) {
-			return INGENIERIE_RECHERCHE;
-		} else if ("stage".equals(nom)) {
-			return STAGE;
-		} else {
-			throw new FonctionInconnue("le nom ne correspond pas à une fonction (" + nom + ")");
+		switch (nom) {
+			case "direction de département":
+				return DIRECTION_DEPARTEMENT;
+			case "direction adjointe de département":
+				return DIRECTION_ADJOINTE_DEPARTEMENT;
+			case "assistance de gestion":
+				return ASSISTANCE_GESTION;
+			case "enseignement recherche":
+				return ENSEIGNEMENT_RECHERCHE;
+			case "post-doctorat":
+				return POST_DOCTORAT;
+			case "doctorat":
+				return DOCTORAT;
+			case "ingénierie recherche":
+				return INGENIERIE_RECHERCHE;
+			case "stage":
+				return STAGE;
+			default:
+				throw new FonctionInconnue("le nom ne correspond pas à une fonction (" + nom + ")");
 		}
 	}
 

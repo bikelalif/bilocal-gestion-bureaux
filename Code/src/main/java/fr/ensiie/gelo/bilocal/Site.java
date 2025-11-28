@@ -90,7 +90,7 @@ public class Site {
 	 * 
 	 * @return true si l'invariant est respecté
 	 */
-	public boolean invariant() {
+	public final boolean invariant() {
 		return id != null && !id.equals("") 
 			&& nom != null && !nom.equals("") 
 			&& adresse != null && !adresse.equals("")
@@ -130,7 +130,7 @@ public class Site {
 	 * @return une copie de la liste des bureaux
 	 */
 	public List<Bureau> getBureaux() {
-		return new ArrayList<>(bureaux);
+		return new ArrayList<>(bureaux); //évite l'encapsulation
 	}
 	
 	/**

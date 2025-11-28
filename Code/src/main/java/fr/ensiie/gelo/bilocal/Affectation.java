@@ -136,7 +136,7 @@ public class Affectation {
 	 * 
 	 * @throws OperationImpossible si les contraintes ne sont pas respectées
 	 */
-	public void verifierContraintesTemporelles() throws OperationImpossible {
+	public final void verifierContraintesTemporelles() throws OperationImpossible {
 		// Contrainte 1 : pas de rétro-affectation
 		// La date de début ne peut pas être antérieure à la date d'affectation
 		if (dateDebut.isBefore(dateAffectation)) {
@@ -165,7 +165,7 @@ public class Affectation {
 	 * 
 	 * @return true si l'invariant est respecté
 	 */
-	public boolean invariant() {
+	public final boolean invariant() {
 		return id != null && !id.equals("") 
 			&& employe != null 
 			&& place != null 

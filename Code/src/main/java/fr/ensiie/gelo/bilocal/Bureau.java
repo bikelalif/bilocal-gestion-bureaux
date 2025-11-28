@@ -115,7 +115,7 @@ public class Bureau {
 	 * 
 	 * @throws OperationImpossible si les contraintes ne sont pas respectées
 	 */
-	public void verifierContraintes() throws OperationImpossible {
+	public final void verifierContraintes() throws OperationImpossible {
 		int nbPlacesTotales = nbPlacesFixes + nbPlacesPassage;
 		
 		if (typeBureau == TypeBureau.PERMANENTS) {
@@ -170,7 +170,7 @@ public class Bureau {
 	 * 
 	 * @return true si l'invariant est respecté
 	 */
-	public boolean invariant() {
+	public final boolean invariant() {
 		return id != null && !id.equals("") 
 			&& typeBureau != null 
 			&& nbPlacesFixes >= 0 

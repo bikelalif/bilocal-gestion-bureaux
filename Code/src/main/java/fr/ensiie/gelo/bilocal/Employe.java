@@ -95,7 +95,7 @@ public class Employe {
 		assert invariant();
 	}
 
-	public boolean invariant() {
+	public final boolean invariant() {
 		return id != null && !id.equals("")
 			&& nom != null && !nom.equals("")
 			&& prenom != null && !prenom.equals("")
