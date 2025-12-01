@@ -1,35 +1,26 @@
 package fr.ensiie.gelo.bilocal;
 
 /**
- * Cette énumération définit les types de fonctions des occupants des bureaux.
- * 
+ * Énumération définissant les catégories d'employés.
  */
 public enum TypeFonction {
 	/**
-	 * permanent.
+	 * Employé permanent (CDI) avec date d'embauche.
 	 */
-	PERMANENT("permanent"),
+	PERMANENT,
 	/**
-	 * non-permanent.
+	 * Employé non-permanent (CDD) avec date d'embauche et date de fin de contrat.
 	 */
-	NON_PERMANENT("non-permanent");
-
-	/**
-	 * le nom à afficher.
-	 */
-	private final String nom;
-
-	/**
-	 * constructeur avec le nom.
-	 *
-	 * @param nom le nom du type de la fonction.
-	 */
-	TypeFonction(final String nom) {
-		this.nom = nom;
-	}
+	NON_PERMANENT;
 
 	@Override
 	public String toString() {
-		return nom;
+		switch (this) {
+			case PERMANENT:
+				return "permanent";
+			case NON_PERMANENT:
+				return "non-permanent";
+		}
+		throw new AssertionError("Valeur TypeFonction inconnue: " + this.name());
 	}
 }

@@ -3,68 +3,44 @@ package fr.ensiie.gelo.bilocal;
 import fr.ensiie.gelo.bilocal.exception.FonctionInconnue;
 
 /**
- * Cette énumération définit les fonctions des permanents.
+ * Énumération définissant les fonctions des employés (permanents et non-permanents).
  * 
+ * Fonctions permanentes : direction département, direction adjointe, assistance gestion, enseignement recherche
+ * Fonctions non-permanentes : doctorat, post-doctorat, ingénierie recherche, stage
  */
 public enum Fonction {
 	/**
 	 * direction de département.
 	 */
-	DIRECTION_DEPARTEMENT("direction de département", TypeFonction.PERMANENT),
+	DIRECTION_DEPARTEMENT,
 	/**
 	 * direction adjointe de département.
 	 */
-	DIRECTION_ADJOINTE_DEPARTEMENT("direction adjointe de département", TypeFonction.PERMANENT),
+	DIRECTION_ADJOINTE_DEPARTEMENT,
 	/**
 	 * assistance de gestion.
 	 */
-	ASSISTANCE_GESTION("assistance de gestion", TypeFonction.PERMANENT),
+	ASSISTANCE_GESTION,
 	/**
 	 * enseignement et recherche.
 	 */
-	ENSEIGNEMENT_RECHERCHE("enseignement rechercher", TypeFonction.PERMANENT),
+	ENSEIGNEMENT_RECHERCHE,
 	/**
-	 * post-doctorat, c'est-à-dire en contrat à durée déterminée après la thèse.
+	 * post-doctorat, en contrat à durée déterminée après la thèse.
 	 */
-	POST_DOCTORAT("post-doctorat", TypeFonction.NON_PERMANENT),
+	POST_DOCTORAT,
 	/**
-	 * doctorat, c'est-à-dire en thèse.
+	 * doctorat, en thèse.
 	 */
-	DOCTORAT("doctorat", TypeFonction.NON_PERMANENT),
+	DOCTORAT,
 	/**
 	 * ingénierie recherche.
 	 */
-	INGENIERIE_RECHERCHE("ingénierie recherche", TypeFonction.NON_PERMANENT),
+	INGENIERIE_RECHERCHE,
 	/**
 	 * en stage.
 	 */
-	STAGE("stage", TypeFonction.NON_PERMANENT);
-
-	/**
-	 * le nom à afficher.
-	 */
-	private final String nom;
-	/**
-	 * le type de fonction.
-	 */
-	private final TypeFonction typeFonction;
-
-	/**
-	 * constructeur avec le nom.
-	 * 
-	 * @param nom          le nom de la fonction.
-	 * @param typeFonction le type de la fonction.
-	 */
-	Fonction(final String nom, final TypeFonction typeFonction) {
-		if (nom == null || nom.equals("")) {
-			throw new IllegalArgumentException("le nom ne peut pas être null ou vide");
-		}
-		if (typeFonction == null) {
-			throw new IllegalArgumentException("le type de la fonction ne peut pas être null ou vide");
-		}
-		this.nom = nom;
-		this.typeFonction = typeFonction;
-	}
+	STAGE;
 
 	/**
 	 * obtient le nom de l'énumérateur, c'est-à-dire le nom de la fonction.
@@ -72,16 +48,47 @@ public enum Fonction {
 	 * @return le nom de la fonction.
 	 */
 	public String getNom() {
-		return nom;
+		switch (this) {
+			case DIRECTION_DEPARTEMENT:
+				return "direction de département";
+			case DIRECTION_ADJOINTE_DEPARTEMENT:
+				return "direction adjointe de département";
+			case ASSISTANCE_GESTION:
+				return "assistance de gestion";
+			case ENSEIGNEMENT_RECHERCHE:
+				return "enseignement recherche";
+			case POST_DOCTORAT:
+				return "post-doctorat";
+			case DOCTORAT:
+				return "doctorat";
+			case INGENIERIE_RECHERCHE:
+				return "ingénierie recherche";
+			case STAGE:
+				return "stage";
+		}
+		throw new AssertionError("Valeur Fonction inconnue: " + this.name());
 	}
 
 	/**
 	 * obtient le type de la fonction.
 	 * 
-	 * @return de type de la fonction.
+	 * @return le type de la fonction (PERMANENT ou NON_PERMANENT).
 	 */
 	public TypeFonction getTypeFonction() {
-		return typeFonction;
+		switch (this) {
+			case DIRECTION_DEPARTEMENT:
+			case DIRECTION_ADJOINTE_DEPARTEMENT:
+			case ASSISTANCE_GESTION:
+			case ENSEIGNEMENT_RECHERCHE:
+				return TypeFonction.PERMANENT;
+			case POST_DOCTORAT:
+			case DOCTORAT:
+			case INGENIERIE_RECHERCHE:
+			case STAGE:
+				return TypeFonction.NON_PERMANENT;
+			default:
+				throw new AssertionError("Valeur Fonction inconnue: " + this.name());
+		}
 	}
 	
 	/**
@@ -92,29 +99,30 @@ public enum Fonction {
 	 * @throws FonctionInconnue la fonction est inconnue.
 	 */
 	public static Fonction getFonction(final String nom) throws FonctionInconnue {
-		if (DIRECTION_DEPARTEMENT.nom.equals(nom)) {
-			return DIRECTION_DEPARTEMENT;
-		} else if (DIRECTION_ADJOINTE_DEPARTEMENT.nom.equals(nom)) {
-			return DIRECTION_ADJOINTE_DEPARTEMENT;
-		} else if (ASSISTANCE_GESTION.nom.equals(nom)) {
-			return ASSISTANCE_GESTION;
-		} else if (ENSEIGNEMENT_RECHERCHE.nom.equals(nom)) {
-			return ENSEIGNEMENT_RECHERCHE;
-		} else if (POST_DOCTORAT.nom.equals(nom)) {
-			return POST_DOCTORAT;
-		} else if (DOCTORAT.nom.equals(nom)) {
-			return DOCTORAT;
-		} else if (INGENIERIE_RECHERCHE.nom.equals(nom)) {
-			return INGENIERIE_RECHERCHE;
-		} else if (STAGE.nom.equals(nom)) {
-			return STAGE;
-		} else {
-			throw new FonctionInconnue("le nom ne correspond pas à une fonction (" + nom + ")");
+		switch (nom) {
+			case "direction de département":
+				return DIRECTION_DEPARTEMENT;
+			case "direction adjointe de département":
+				return DIRECTION_ADJOINTE_DEPARTEMENT;
+			case "assistance de gestion":
+				return ASSISTANCE_GESTION;
+			case "enseignement recherche":
+				return ENSEIGNEMENT_RECHERCHE;
+			case "post-doctorat":
+				return POST_DOCTORAT;
+			case "doctorat":
+				return DOCTORAT;
+			case "ingénierie recherche":
+				return INGENIERIE_RECHERCHE;
+			case "stage":
+				return STAGE;
+			default:
+				throw new FonctionInconnue("le nom ne correspond pas à une fonction (" + nom + ")");
 		}
 	}
 
 	@Override
 	public String toString() {
-		return nom + " (" + typeFonction + ")";
+		return getNom() + " (" + getTypeFonction() + ")";
 	}
 }
