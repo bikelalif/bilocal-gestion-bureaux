@@ -3,11 +3,12 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import fr.ensiie.gelo.bilocal.BiLOCAL;
 import fr.ensiie.gelo.bilocal.Fonction;
-import fr.ensiie.gelo.bilocal.exception.OperationImpossible;
-import fr.ensiie.gelo.bilocal.exception.FonctionInconnue;
 import fr.ensiie.gelo.bilocal.exception.ChaineDeCaracteresNullOuVide;
+import fr.ensiie.gelo.bilocal.exception.FonctionInconnue;
+import fr.ensiie.gelo.bilocal.exception.OperationImpossible;
 import fr.ensiie.gelo.bilocal.util.Datutil;
 public class TestAjouterPermanent {
     private BiLOCAL systeme;
