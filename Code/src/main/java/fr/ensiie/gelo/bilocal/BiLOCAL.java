@@ -517,7 +517,7 @@ public class BiLOCAL {
 		// Vérifier la compatibilité type employé / type bureau
 		validerCompatibiliteTypeBureauEmploye(employe, place);
 		
-		// Déléguer à Employe qui vérifie toutes les contraintes (quota, disponibilité, etc.)
+		// Déléguer à Employe qui vérifie toutes les contraintes
 		Affectation affectation = employe.affecterPlaceFixe(place, Datutil.aujourdhui());
 		
 		// Enregistrer l'affectation dans la façade

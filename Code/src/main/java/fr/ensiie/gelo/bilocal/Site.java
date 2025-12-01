@@ -98,6 +98,14 @@ public class Site {
 	}
 	
 	/**
+	 * Réinitialise le compteur de sites créés.
+	 * Méthode utilitaire pour les tests uniquement.
+	 */
+	public static void reinitialiserCompteur() {
+		nbSitesCrees = 0;
+	}
+	
+	/**
 	 * Obtient l'identifiant du site.
 	 * 
 	 * @return l'identifiant unique du site
