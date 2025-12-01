@@ -4,19 +4,19 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>150</x>
-      <y>84</y>
+      <x>138</x>
+      <y>90</y>
       <w>90</w>
       <h>18</h>
     </coordinates>
-    <panel_attributes>_:Biloc_</panel_attributes>
+    <panel_attributes>_:Bilocal_</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>66</x>
-      <y>96</y>
+      <x>54</x>
+      <y>102</y>
       <w>18</w>
       <h>36</h>
     </coordinates>
@@ -26,8 +26,8 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>186</x>
-      <y>96</y>
+      <x>174</x>
+      <y>102</y>
       <w>18</w>
       <h>42</h>
     </coordinates>
@@ -37,8 +37,8 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>66</x>
-      <y>120</y>
+      <x>54</x>
+      <y>126</y>
       <w>12</w>
       <h>342</h>
     </coordinates>
@@ -48,8 +48,8 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>186</x>
-      <y>126</y>
+      <x>174</x>
+      <y>132</y>
       <w>12</w>
       <h>330</h>
     </coordinates>
@@ -59,8 +59,8 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>450</x>
-      <y>318</y>
+      <x>438</x>
+      <y>324</y>
       <w>12</w>
       <h>48</h>
     </coordinates>
@@ -70,9 +70,9 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>192</x>
-      <y>378</y>
-      <w>150</w>
+      <x>180</x>
+      <y>384</y>
+      <w>144</w>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
@@ -82,8 +82,8 @@ employes.put(id,employe)</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>192</x>
-      <y>312</y>
+      <x>180</x>
+      <y>318</y>
       <w>270</w>
       <h>24</h>
     </coordinates>
@@ -94,8 +94,8 @@ new (id,nom,prénom,dateEmbauche,null,fonction)</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>192</x>
-      <y>342</y>
+      <x>180</x>
+      <y>348</y>
       <w>270</w>
       <h>30</h>
     </coordinates>
@@ -107,8 +107,8 @@ employe
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>72</x>
-      <y>432</y>
+      <x>60</x>
+      <y>438</y>
       <w>126</w>
       <h>24</h>
     </coordinates>
@@ -119,8 +119,8 @@ comfirmation</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>66</x>
-      <y>456</y>
+      <x>54</x>
+      <y>462</y>
       <w>18</w>
       <h>36</h>
     </coordinates>
@@ -130,8 +130,8 @@ comfirmation</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>186</x>
-      <y>450</y>
+      <x>174</x>
+      <y>456</y>
       <w>18</w>
       <h>42</h>
     </coordinates>
@@ -141,8 +141,8 @@ comfirmation</panel_attributes>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>144</x>
-      <y>150</y>
+      <x>132</x>
+      <y>156</y>
       <w>444</w>
       <h>324</h>
     </coordinates>
@@ -156,8 +156,8 @@ prénom non null et non vide &amp;&amp; dateEmbauche non null
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>306</x>
-      <y>84</y>
+      <x>294</x>
+      <y>90</y>
       <w>90</w>
       <h>18</h>
     </coordinates>
@@ -167,8 +167,8 @@ prénom non null et non vide &amp;&amp; dateEmbauche non null
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>348</x>
-      <y>96</y>
+      <x>336</x>
+      <y>102</y>
       <w>18</w>
       <h>390</h>
     </coordinates>
@@ -178,8 +178,8 @@ prénom non null et non vide &amp;&amp; dateEmbauche non null
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>354</x>
-      <y>198</y>
+      <x>342</x>
+      <y>204</y>
       <w>12</w>
       <h>48</h>
     </coordinates>
@@ -189,8 +189,8 @@ prénom non null et non vide &amp;&amp; dateEmbauche non null
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>192</x>
-      <y>192</y>
+      <x>180</x>
+      <y>198</y>
       <w>174</w>
       <h>24</h>
     </coordinates>
@@ -201,8 +201,8 @@ getTypeFonction()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>192</x>
-      <y>228</y>
+      <x>180</x>
+      <y>234</y>
       <w>174</w>
       <h>24</h>
     </coordinates>
@@ -213,8 +213,8 @@ TypeFonction.NON_PERMANENT</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>432</x>
-      <y>84</y>
+      <x>420</x>
+      <y>90</y>
       <w>90</w>
       <h>18</h>
     </coordinates>
@@ -224,8 +224,8 @@ TypeFonction.NON_PERMANENT</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>450</x>
-      <y>96</y>
+      <x>438</x>
+      <y>102</y>
       <w>18</w>
       <h>234</h>
     </coordinates>
@@ -235,24 +235,24 @@ TypeFonction.NON_PERMANENT</panel_attributes>
   <element>
     <id>UMLActor</id>
     <coordinates>
-      <x>30</x>
-      <y>42</y>
-      <w>78</w>
+      <x>36</x>
+      <y>48</y>
+      <w>42</w>
       <h>66</h>
     </coordinates>
-    <panel_attributes>Administrateur</panel_attributes>
+    <panel_attributes>Manager</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>0</x>
-      <y>126</y>
-      <w>270</w>
+      <y>132</y>
+      <w>246</w>
       <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 ajouterNonPermanent(id,nom,prénom,dateEmbauche,fonction)</panel_attributes>
-    <additional_attributes>310.0;20.0;130.0;20.0</additional_attributes>
+    <additional_attributes>290.0;20.0;110.0;20.0</additional_attributes>
   </element>
 </diagram>

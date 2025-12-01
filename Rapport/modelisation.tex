@@ -41,6 +41,7 @@
 \usepackage{amsmath}
 \usepackage{eurosym}
 \usepackage{textcomp}
+\usepackage{hyperref} % liens cliquables dans le PDF
 \usepackage{listings}
 \lstset{language=Java,numbers=left,numberstyle=\tiny,stepnumber=4,numbersep=5pt,xleftmargin=5pt}
 
@@ -88,8 +89,6 @@
 
 \subsection{Diagrammes de cas d'utilisation}
 
-{\color{red}\textbf{Le diagramme suivant est à compléter.}}\\
-
 \begin{figure}[H]
 \begin{center}
 \includegraphics[scale=0.5]{../Modelisation/DiagrammesDeCasDUtilisation/bilocal_uml_diag_cas_utilisation.png}
@@ -117,7 +116,6 @@ Dans la suite, nous donnons les préconditions et postconditions pour les cas d'
 
 \bigskip
 
-{\color{red}\textbf{La liste de préconditions et postconditios suivante est à compléter.}}
 \subsection{Priorités, préconditions et postconditions des cas d'utilisation}
 
 Les priorités des cas d'utilisation pour le \texttt{sprint~1} sont choisies avec les règles de bon sens suivantes:
@@ -134,8 +132,6 @@ Par conséquent, les cas d'utilisation d'ajout sont \textit{a priori} de priorit
 Dans la suite, nous donnons les préconditions et postconditions pour les cas d'utilisation de priorité «~\haute~». Pour les autres, nous indiquons uniquement leur niveau de priorité.
 
 \bigskip
-
-{\color{red}\textbf{La liste de préconditions et postconditions suivante est à compléter.}}
 
 \begin{compactitem}
 
@@ -252,7 +248,6 @@ Dans la suite, nous donnons les préconditions et postconditions pour les cas d'
 La fiche programme du module GELO ne permettant pas de développer des tests de validation couvrant l'ensemble des cas d'utilisation de l'application, les cas d'utilisation choisis sont de priorité
 \textsc{Haute}.
 
-{\color{red}\textbf{La section est à compléter avec les tables de décision d'autres cas d'utilisation de priorité haute.}}
 \begin{table}[htbp!]
 \begin{tabular}{|p{0.65\linewidth}|c|c|c|c|c|c|c|c|}
 \hline
@@ -320,109 +315,136 @@ Nombre de jeux de test &2&2&2&1&1&2&1&1\\
 \end{table}
 
 
-
+% ===== TABLE: AJOUTER UN BUREAU NON-PERMANENT (21 tests) =====
 \begin{table}[htbp!]
-\begin{tabular}{|p{0.65\linewidth}|c|c|c|c|c|c|c|c|}
+\centering
+\footnotesize
+\begin{tabular}{|p{0.42\linewidth}|c|c|c|c|c|c|c|c|c|c|c|c|}
 \hline
-\textbf{Numéro de test} &1&2&3&4&5&6&7&8\\
+\textbf{Numéro de test} &1&2&3&4&5&6&7&8&9&10&11&12\\
 \hline\hline
+Identifiant du site bien formé ($\neq$ null $\land$ $\neq$ vide)
+&F&T&T&T&T&T&T&T&T&T&T&T\\
+\hline
 Identifiant de bureau bien formé ($\neq$ null $\land$ $\neq$ vide)
-&F&T&T&T&T&T&T&T\\
+& &F&T&T&T&T&T&T&T&T&T&T\\
 \hline
 Site cible existant dans le système
-& &F&T&T&T&T&T&T\\
+& & &F&T&T&T&T&T&T&T&T&T\\
 \hline
-Type de bureau bien formé ($\neq$ null $\land$ $\neq$ vide)
-& & &F&T&T&T&T&T\\
+Aucun bureau avec cet id sur ce site
+& & & &F&T&T&T&T&T&T&T&T\\
 \hline
-Type de bureau $\in$ \{PERMANENTS, NON\_PERMANENTS\}
-& & & &F&T&T&T&T\\
+Nombres de places $\geq 0$
+& & & & &F&T&T&T&T&T&T&T\\
 \hline
-Nombres de places cohérents (entiers $\geq 0$ et nbTot = nbFixes + nbPassage)
-& & & & &F&T&T&T\\
+Nombre total de places $\geq 1$
+& & & & & &F&T&T&T&T&T&T\\
 \hline
-Contraintes respectées si type = PERMANENTS\\
-(nbTot $\in \{1,2\}$ et nbPlacesFixes = 1)
-& & & & & &F&T&T\\
-\hline
-Contraintes respectées si type = NON\_PERMANENTS\\
-(nbTot $\leq 6$)
-& & & & & & &F&T\\
-\hline
-Aucun bureau avec cet identifiant existant sur ce site
-& & & & & & & &F\\
+Nombre total de places $\leq 6$ (NON\_PERMANENTS)
+& & & & & & &F&T&T&T&T&T\\
 \hline\hline
 \textbf{Création acceptée}
-&F&F&F&F&F&F&F&T\\
+&F&F&F&F&F&F&F&T&T&T&T&T\\
 \hline\hline
-Nombre de jeux de test 
-&2&2&2&1&2&2&2&1\\
+Jeux de test (tests 8--12: répartitions valides)
+&2&2&1&1&2&1&3&1&1&1&1&1\\
 \hline
 \end{tabular}
-\caption{Cas d’utilisation «~ajouter un bureau~».}
+\caption{Cas d'utilisation «~ajouter un bureau non-permanent~» (21 tests).}
 \end{table}
 
 
-
+% ===== TABLE: AFFECTER UNE PLACE FIXE (18 tests) =====
 \begin{table}[htbp!]
-\begin{tabular}{|p{0.65\linewidth}|c|c|c|c|c|c|}
+\centering
+\footnotesize
+\begin{tabular}{|p{0.38\linewidth}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
 \hline
-\textbf{Numéro de test} &1&2&3&4&5&6\\
+\textbf{Numéro de test} &1&2&3&4&5&6&7&8&9&10&11&12&13&14\\
 \hline\hline
-Employé connecté et existant dans le système
-&F&T&T&T&T&T\\
+Id employé bien formé ($\neq$ null $\land$ $\neq$ vide)
+&F&T&T&T&T&T&T&T&T&T&T&T&T&T\\
 \hline
-Date d’occupation demandée $\neq$ null
-& &F&T&T&T&T\\
+Id place bien formé ($\neq$ null $\land$ $\neq$ vide)
+& &F&T&T&T&T&T&T&T&T&T&T&T&T\\
 \hline
-Au moins une place FIXE disponible sur le site à cette date
-& & &F&T&T&T\\
+Employé existant dans le système
+& & &F&T&T&T&T&T&T&T&T&T&T&T\\
 \hline
-Aucune autre affectation de place fixe active pour cet employé
-& & & &F&T&T\\
+Place existante dans le système
+& & & &F&T&T&T&T&T&T&T&T&T&T\\
 \hline
-Granularité 1 place/jour/site respectée pour cet employé
-& & & & &F&T\\
+Compatibilité permanent/non-permanent
+& & & & &F&T&T&T&T&T&T&T&T&T\\
+\hline
+Place de type FIXE (pas PASSAGE)
+& & & & & &F&T&T&T&T&T&T&T&T\\
+\hline
+Quota places fixes respecté\\
+(normal: max 1, manager: max 1/site)
+& & & & & & &F&T&T&T&T&T&T&T\\
+\hline
+Place disponible (non occupée)
+& & & & & & & &F&T&T&T&T&T&T\\
 \hline\hline
-\textbf{Réservation acceptée}
-&F&F&F&F&F&T\\
+\textbf{Affectation acceptée}
+&F&F&F&F&F&F&F&F&T&T&T&T&T&T\\
+\hline\hline
+Jeux de test (tests 9--14: cas valides)
+&2&2&1&1&2&1&2&1&1&1&1&1&1&1\\
 \hline
 \end{tabular}
-\caption{Cas d’utilisation «~s’affecter une place fixe~».}
+\caption{Cas d'utilisation «~affecter une place fixe~» (18 tests).}
 \end{table}
 
+
+% ===== TABLE: AFFECTER UNE PLACE DE PASSAGE (20 tests) =====
 \begin{table}[htbp!]
-\begin{tabular}{|p{0.65\linewidth}|c|c|c|c|c|c|c|c|}
+\centering
+\footnotesize
+\begin{tabular}{|p{0.38\linewidth}|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
 \hline
-\textbf{Numéro de test} &1&2&3&4&5&6&7&8\\
+\textbf{Numéro de test} &1&2&3&4&5&6&7&8&9&10&11&12&13&14\\
 \hline\hline
-Employé connecté et existant dans le système
-&F&T&T&T&T&T&T&T\\
+Id employé bien formé ($\neq$ null $\land$ $\neq$ vide)
+&F&T&T&T&T&T&T&T&T&T&T&T&T&T\\
 \hline
-Site cible existant dans le système
-& &F&T&T&T&T&T&T\\
+Id place bien formé ($\neq$ null $\land$ $\neq$ vide)
+& &F&T&T&T&T&T&T&T&T&T&T&T&T\\
 \hline
-Date de début de réservation $\neq$ null
-& & &F&T&T&T&T&T\\
+Date de début $\neq$ null
+& & &F&T&T&T&T&T&T&T&T&T&T&T\\
 \hline
-Date de fin de réservation $\neq$ null
-& & & &F&T&T&T&T\\
+Employé existant dans le système
+& & & &F&T&T&T&T&T&T&T&T&T&T\\
 \hline
-Date de fin $\geq$ date de début
-& & & & &F&T&T&T\\
+Place existante dans le système
+& & & & &F&T&T&T&T&T&T&T&T&T\\
 \hline
-Au moins une place PASSAGE disponible sur ce site pour toute la période
-& & & & & &F&T&T\\
+Compatibilité permanent/non-permanent
+& & & & & &F&T&T&T&T&T&T&T&T\\
 \hline
-Période compatible avec les affectations existantes\\
-(non-chevauchement et granularité 1 place/jour/site respectée)
-& & & & & & &F&T\\
+Place de type PASSAGE (pas FIXE)
+& & & & & & &F&T&T&T&T&T&T&T\\
+\hline
+Date début pas dans le passé
+& & & & & & & &F&T&T&T&T&T&T\\
+\hline
+Date fin $\geq$ date début (si définie)
+& & & & & & & & &F&T&T&T&T&T\\
+\hline
+Place disponible pour la période
+& & & & & & & & & &F&T&T&T&T\\
 \hline\hline
-\textbf{Réservation acceptée}
-&F&F&F&F&F&F&F&T\\
+\textbf{Affectation acceptée}
+&F&F&F&F&F&F&F&F&F&F&T&T&T&T\\
+\hline\hline
+Jeux de test (tests 11--14: cas valides)
+&2&2&1&1&1&2&1&1&1&2&1&1&1&1\\
 \hline
 \end{tabular}
-\caption{Cas d’utilisation «~s’affecter une place de passage~».}
+\caption{Cas d'utilisation «~affecter une place de passage~» (20 tests).}
 \end{table}
 
 
@@ -431,7 +453,6 @@ Période compatible avec les affectations existantes\\
 \section{Conception}
 
 \subsection{Liste des classes}
-{\color{red}\textbf{La liste des classes suivante est extraite du diagramme de classes.}}
 
 À la suite d'un parcours des diagrammes et d'une relecture de l'étude de cas, voici la liste des classes avec leurs attributs principaux :
 \begin{compactitem}
@@ -505,8 +526,6 @@ Période compatible avec les affectations existantes\\
 \newpage
 
 \subsection{Diagramme de classes}
-
-{\color{red}\textbf{Le diagramme de classes suivant est à compléter.}}
 
 \begin{figure}[H]
 \begin{center}
@@ -731,11 +750,6 @@ $\land$ place disponible sur la periode demandée
 
 \section{Fiche des classes}
 
-{\color{red}\textbf{La section est à compléter avec les fiches de vos
-    classes les plus importantes. La première fiche, celle de la
-    façade, est aussi à compléter.}}
-
-
 \subsection{Classe \textsf{BiLOCAL}}
 
 \begin{center}
@@ -743,18 +757,45 @@ $\land$ place disponible sur la periode demandée
 \hline
 \multicolumn{1}{|c|}{{\Large \textsf{BiLOCAL}}} \\
 \hline
-\cmt{attributs de classe} \\
-$-$ employes : Map<String, Employe> \\
+\cmt{constantes de classe} \\
+$+$ MAX\_PERMANENTS\_PAR\_BUREAU : int = 2 \\
+$+$ MAX\_NON\_PERMANENTS\_PAR\_BUREAU : int = 6 \\
+\hline
+\cmt{attributs} \\
 $-$ sites : Map<String, Site> \\
-$-$ bureaux : Map<String, Bureau> \\
+$-$ employes : Map<String, Employe> \\
+$-$ affectations : Map<String, Affectation> \\
 \hline
 \cmt{constructeur} \\
 $+$ BiLOCAL() \\
 \hline
-\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
-$+$ ajouterPermanent(String id, String nom, String prenom, LocalDate dateEmbauche, Fonction fonction) : void \\
-$+$ ajouterNonPermanent(String id, String nom, String prenom, LocalDate dateEmbauche, LocalDate dateFinContrat, Fonction fonction) : void \\
-$+$ creerBureau(String id, Site site, TypeBureau type, int nbPlacesFixes, int nbPlacesPassage) : Bureau \\
+\cmt{operations -- gestion des sites} \\
+$+$ ajouterSite(String id, String nom) : void \\
+$+$ getSite(String id) : Site \\
+$+$ listerSites() : List<String> \\
+\hline
+\cmt{operations -- gestion des bureaux} \\
+$+$ ajouterBureauPermanent(String idSite, String idBureau, int nbPlacesFixes, int nbPlacesPassage) : Bureau \\
+$+$ ajouterBureauNonPermanent(String idSite, String idBureau, int nbPlacesFixes, int nbPlacesPassage) : Bureau \\
+$+$ listerBureaux(String idSite) : List<String> \\
+\hline
+\cmt{operations -- gestion des employés} \\
+$+$ ajouterPermanent(String id, String nom, String prenom, LocalDate dateEmbauche, String fonction) : void \\
+$+$ ajouterNonPermanent(String id, String nom, String prenom, LocalDate dateEmbauche, LocalDate dateFinContrat, String fonction) : void \\
+$+$ listerEmployes() : List<String> \\
+$+$ listerEmployesPermanents() : List<String> \\
+$+$ listerEmployesNonPermanents() : List<String> \\
+\hline
+\cmt{operations -- gestion des affectations} \\
+$+$ affecterPlaceFixe(String idEmploye, String idPlace) : Affectation \\
+$+$ affecterPlacePassage(String idEmploye, String idPlace, LocalDate dateDebut, LocalDate dateFin) : Affectation \\
+$+$ libererPlace(String idAffectation) : void \\
+$+$ consulterAffectations(String idEmploye) : List<String> \\
+$+$ consulterDisponibilites(String idBureau, LocalDate date) : List<Place> \\
+$+$ listerDisponibilites(String idBureau, LocalDate date) : List<String> \\
+\hline
+\cmt{invariant} \\
+$+$ invariant() : boolean \\
 \hline
 \end{longtable}
 \end{center}
@@ -766,23 +807,45 @@ $+$ creerBureau(String id, Site site, TypeBureau type, int nbPlacesFixes, int nb
 \hline
 \multicolumn{1}{|c|}{{\Large \textsf{Employé}}} \\
 \hline
-\cmt{attributs de classe} \\
-$-$ id : String \\
+\cmt{attributs} \\
+$-$ id : String (final) \\
 $-$ nom : String \\
 $-$ prenom : String \\
 $-$ dateEmbauche : LocalDate \\
-$-$ dateFinContrat : Optional<LocalDate> \\
+$-$ dateFinContrat : LocalDate (null pour permanent) \\
 $-$ fonction : Fonction \\
 $-$ affectations : List<Affectation> \\
 \hline
-\cmt{constructeur} \\
-$+$ Employe(String id, String nom, String prenom, LocalDate dateEmbauche, Optional<LocalDate> dateFinContrat, Fonction fonction) \\
+\cmt{constructeurs} \\
+$+$ Employe(String id, String nom, String prenom, LocalDate dateEmbauche, Fonction fonction) \textit{// permanent} \\
+$+$ Employe(String id, String nom, String prenom, LocalDate dateEmbauche, LocalDate dateFinContrat, Fonction fonction) \textit{// non-permanent} \\
 \hline
-\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+\cmt{accesseurs} \\
+$+$ getId() : String \\
+$+$ getNom() : String \\
+$+$ getPrenom() : String \\
+$+$ getDateEmbauche() : LocalDate \\
+$+$ getDateFinContrat() : Optional<LocalDate> \\
+$+$ getFonction() : Fonction \\
+$+$ getTypeFonction() : TypeFonction \\
+$+$ getAffectations() : List<Affectation> \\
+$+$ estManager() : boolean \\
+\hline
+\cmt{operations -- affectation de places} \\
 $+$ affecterPlaceFixe(Place p, LocalDate date) : Affectation \\
 $+$ affecterPlacePassage(Place p, LocalDate dateDebut, LocalDate dateFin) : Affectation \\
 $+$ libererPlacePassage(Affectation a) : void \\
+\hline
+\cmt{operations -- consultation} \\
+$+$ consulterMesAffectations() : List<String> \\
+$+$ consulterMesBureaux() : List<String> \\
+$+$ verifierDisponibilite(Site site, LocalDate date) : List<Place> \\
+\hline
+\cmt{operations -- changement statut} \\
 $+$ changerNonPermanentVersPermanent(LocalDate dateEmbauche, Fonction fonction) : void \\
+\hline
+\cmt{invariant} \\
+$+$ invariant() : boolean \\
 \hline
 \end{longtable}
 \end{center}
@@ -794,8 +857,8 @@ $+$ changerNonPermanentVersPermanent(LocalDate dateEmbauche, Fonction fonction) 
 \hline
 \multicolumn{1}{|c|}{{\Large \textsf{Bureau}}} \\
 \hline
-\cmt{attributs de classe} \\
-$-$ id : String \\
+\cmt{attributs} \\
+$-$ id : String (final) \\
 $-$ typeBureau : TypeBureau \\
 $-$ nbPlacesFixes : int \\
 $-$ nbPlacesPassage : int \\
@@ -805,9 +868,24 @@ $-$ site : Site \\
 \cmt{constructeur} \\
 $+$ Bureau(String id, TypeBureau type, int nbFixes, int nbPassage, Site site) \\
 \hline
-\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+\cmt{accesseurs} \\
+$+$ getId() : String \\
+$+$ getTypeBureau() : TypeBureau \\
+$+$ getNbPlacesFixes() : int \\
+$+$ getNbPlacesPassage() : int \\
+$+$ getPlaces() : List<Place> \\
+$+$ getSite() : Site \\
+\hline
+\cmt{operations -- modification} \\
 $+$ modifierNombrePlaces(int nbFixes, int nbPassage) : void \\
 $+$ changerTypeBureau(TypeBureau type) : void \\
+\hline
+\cmt{operations -- disponibilités} \\
+$+$ getPlacesDisponibles(LocalDate date, TypePlace typePlace) : List<Place> \\
+\hline
+\cmt{validation} \\
+$+$ verifierContraintes() : void \\
+$+$ invariant() : boolean \\
 \hline
 \end{longtable}
 \end{center}
@@ -819,18 +897,31 @@ $+$ changerTypeBureau(TypeBureau type) : void \\
 \hline
 \multicolumn{1}{|c|}{{\Large \textsf{Place}}} \\
 \hline
-\cmt{attributs de classe} \\
-$-$ id : String \\
-$-$ typePlace : TypePlace \\
-$-$ bureau : Bureau \\
+\cmt{attributs} \\
+$-$ id : String (final) \\
+$-$ typePlace : TypePlace (final) \\
+$-$ bureau : Bureau (final) \\
 $-$ affectations : List<Affectation> \\
 \hline
 \cmt{constructeur} \\
 $+$ Place(String id, TypePlace type, Bureau bureau) \\
 \hline
-\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+\cmt{accesseurs} \\
+$+$ getId() : String \\
+$+$ getTypePlace() : TypePlace \\
+$+$ getBureau() : Bureau \\
+$+$ getAffectations() : List<Affectation> \\
+\hline
+\cmt{operations -- disponibilités} \\
 $+$ estDisponible(LocalDate date) : boolean \\
 $+$ estDisponible(LocalDate dateDebut, LocalDate dateFin) : boolean \\
+\hline
+\cmt{operations -- gestion affectations} \\
+$+$ ajouterAffectation(Affectation a) : void \\
+$+$ retirerAffectation(Affectation a) : void \\
+\hline
+\cmt{invariant} \\
+$+$ invariant() : boolean \\
 \hline
 \end{longtable}
 \end{center}
@@ -842,19 +933,37 @@ $+$ estDisponible(LocalDate dateDebut, LocalDate dateFin) : boolean \\
 \hline
 \multicolumn{1}{|c|}{{\Large \textsf{Affectation}}} \\
 \hline
-\cmt{attributs de classe} \\
-$-$ id : String \\
-$-$ employe : Employe \\
-$-$ place : Place \\
+\cmt{attributs} \\
+$-$ id : String (final) \\
+$-$ employe : Employe (final) \\
+$-$ place : Place (final) \\
 $-$ dateDebut : LocalDate \\
-$-$ dateFin : Optional<LocalDate> \\
-$-$ dateAffectation : LocalDate \\
+$-$ dateFin : LocalDate (null = période ouverte) \\
+$-$ dateAffectation : LocalDate (final) \\
 \hline
-\cmt{constructeur} \\
-$+$ Affectation(String id, Employe emp, Place place, LocalDate debut, Optional<LocalDate> fin, LocalDate dateAffect) \\
+\cmt{constructeurs} \\
+$+$ Affectation(String id, Employe emp, Place place, LocalDate debut) \textit{// place fixe} \\
+$+$ Affectation(String id, Employe emp, Place place, LocalDate debut, LocalDate fin) \textit{// place passage} \\
 \hline
-\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+\cmt{accesseurs} \\
+$+$ getId() : String \\
+$+$ getEmploye() : Employe \\
+$+$ getPlace() : Place \\
+$+$ getDateDebut() : LocalDate \\
+$+$ getDateFin() : Optional<LocalDate> \\
+$+$ getDateAffectation() : LocalDate \\
+\hline
+\cmt{operations -- état} \\
+$+$ estActive(LocalDate date) : boolean \\
+\hline
+\cmt{operations -- modification période} \\
 $+$ cloturerPeriode(LocalDate dateFin) : void \\
+$+$ modifierDateDebut(LocalDate nouvelleDateDebut) : void \\
+$+$ modifierDateFin(LocalDate nouvelleDateFin) : void \\
+\hline
+\cmt{validation} \\
+$+$ verifierContraintesTemporelles() : void \\
+$+$ invariant() : boolean \\
 \hline
 \end{longtable}
 \end{center}
@@ -866,8 +975,14 @@ $+$ cloturerPeriode(LocalDate dateFin) : void \\
 \hline
 \multicolumn{1}{|c|}{{\Large \textsf{Site}}} \\
 \hline
+\cmt{constantes de classe} \\
+$-$ NB\_SITES\_MAX : int = 2 \\
+\hline
 \cmt{attributs de classe} \\
-$-$ id : String \\
+$-$ nbSitesCrees : int \textit{// compteur partagé} \\
+\hline
+\cmt{attributs} \\
+$-$ id : String (final) \\
 $-$ nom : String \\
 $-$ adresse : String \\
 $-$ bureaux : List<Bureau> \\
@@ -875,8 +990,21 @@ $-$ bureaux : List<Bureau> \\
 \cmt{constructeur} \\
 $+$ Site(String id, String nom, String adresse) \\
 \hline
-\cmt{operations \textless{}\textless cas d'utilisation \textgreater{}\textgreater} \\
+\cmt{méthodes de classe} \\
+$+$ reinitialiserCompteur() : void \textit{// pour tests} \\
+\hline
+\cmt{accesseurs} \\
+$+$ getId() : String \\
+$+$ getNom() : String \\
+$+$ getAdresse() : String \\
+$+$ getBureaux() : List<Bureau> \\
+\hline
+\cmt{operations -- gestion bureaux} \\
 $+$ ajouterBureau(Bureau b) : void \\
+$+$ getBureauxDisponibles(LocalDate date) : List<Bureau> \\
+\hline
+\cmt{invariant} \\
+$+$ invariant() : boolean \\
 \hline
 \end{longtable}
 \end{center}
@@ -906,9 +1034,124 @@ $+$ ajouterBureau(Bureau b) : void \\
 
 \section{Préparation des tests unitaires}
 
-{\color{red}\textbf{La section est à compléter avec les tables de
-    décision de certaines méthodes des classes les plus importantes.}}
+\subsection{Classe Employe}
+
+\subsubsection{Constructeur permanent}
+
+\begin{table}[htbp!]
+\begin{tabular}{|p{0.55\linewidth}|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Numéro de test} &1&2&3&4&5&6&7&8\\
+\hline\hline
+id valide ($\neq$ null $\land$ $\neq$ vide) &F&T&T&T&T&T&T&T\\
+\hline
+nom valide ($\neq$ null $\land$ $\neq$ vide) & &F&T&T&T&T&T&T\\
+\hline
+prenom valide ($\neq$ null $\land$ $\neq$ vide) & & &F&T&T&T&T&T\\
+\hline
+dateEmbauche $\neq$ null & & & &F&T&T&T&T\\
+\hline
+fonction $\neq$ null & & & & &F&T&T&T\\
+\hline
+fonction.getTypeFonction() = PERMANENT & & & & & &F&T&T\\
+\hline
+\hline
+\textbf{Création réussie} &F&F&F&F&F&F&T&T\\
+\hline\hline
+Nombre de jeux de test &2&2&2&1&1&4&4&-\\
+\hline
+\end{tabular}
+\caption{Table de décision pour le constructeur permanent de Employe}
+\end{table}
+
+\subsubsection{Constructeur non-permanent}
+
+\begin{table}[htbp!]
+\begin{tabular}{|p{0.55\linewidth}|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Numéro de test} &1&2&3&4&5&6&7&8&9\\
+\hline\hline
+id valide ($\neq$ null $\land$ $\neq$ vide) &F&T&T&T&T&T&T&T&T\\
+\hline
+nom valide ($\neq$ null $\land$ $\neq$ vide) & &F&T&T&T&T&T&T&T\\
+\hline
+prenom valide ($\neq$ null $\land$ $\neq$ vide) & & &F&T&T&T&T&T&T\\
+\hline
+dateEmbauche $\neq$ null & & & &F&T&T&T&T&T\\
+\hline
+dateFinContrat $\neq$ null & & & & &F&T&T&T&T\\
+\hline
+dateFinContrat $\geq$ dateEmbauche & & & & & &F&T&T&T\\
+\hline
+fonction $\neq$ null & & & & & & &F&T&T\\
+\hline
+fonction.getTypeFonction() = NON\_PERMANENT & & & & & & & &F&T\\
+\hline
+\hline
+\textbf{Création réussie} &F&F&F&F&F&F&F&F&T\\
+\hline\hline
+Nombre de jeux de test &2&2&2&1&1&1&1&4&4\\
+\hline
+\end{tabular}
+\caption{Table de décision pour le constructeur non-permanent de Employe}
+\end{table}
+
+\subsubsection{Méthode affecterPlaceFixe}
+
+\begin{table}[H]
+\begin{tabular}{|p{0.55\linewidth}|c|c|c|c|c|c|}
+\hline
+\textbf{Numéro de test} &1&2&3&4&5&6\\
+\hline\hline
+place $\neq$ null &F&T&T&T&T&T\\
+\hline
+dateDebut $\neq$ null & &F&T&T&T&T\\
+\hline
+place.getTypePlace() = FIXE & & &F&T&T&T\\
+\hline
+Employé normal : pas déjà une place fixe & & & &F&T&-\\
+\hline
+Manager : pas de place fixe sur ce site & & & & &F&T\\
+\hline
+\hline
+\textbf{Affectation réussie} &F&F&F&F&F&T\\
+\hline\hline
+Nombre de jeux de test &1&1&1&1&2&2\\
+\hline
+\end{tabular}
+\caption{Table de décision pour la méthode affecterPlaceFixe de Employe}
+\end{table}
 
 \subsection{Classe Bureau}
+
+\subsubsection{Constructeur}
+
+\begin{table}[htbp!]
+\begin{tabular}{|p{0.50\linewidth}|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Numéro de test} &1&2&3&4&5&6&7&8&9\\
+\hline\hline
+id valide ($\neq$ null $\land$ $\neq$ vide) &F&T&T&T&T&T&T&T&T\\
+\hline
+typeBureau $\neq$ null & &F&T&T&T&T&T&T&T\\
+\hline
+site $\neq$ null & & &F&T&T&T&T&T&T\\
+\hline
+nbPlacesFixes $\geq 0$ & & & &F&T&T&T&T&T\\
+\hline
+nbPlacesPassage $\geq 0$ & & & & &F&T&T&T&T\\
+\hline
+Si PERMANENTS : nbTotal $\in \{1,2\}$ et nbFixes = 1 & & & & & &F&T&-&-\\
+\hline
+Si NON\_PERMANENTS : nbTotal $\leq 6$ et nbTotal $\geq 1$ & & & & & & &-&F&T\\
+\hline
+\hline
+\textbf{Création réussie} &F&F&F&F&F&F&T&F&T\\
+\hline\hline
+Nombre de jeux de test &2&1&1&1&1&2&2&2&5\\
+\hline
+\end{tabular}
+\caption{Table de décision pour le constructeur de Bureau}
+\end{table}
 
 \end{document}

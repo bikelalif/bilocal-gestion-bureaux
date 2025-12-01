@@ -5,16 +5,17 @@
     <id>UMLClass</id>
     <coordinates>
       <x>312</x>
-      <y>180</y>
-      <w>256</w>
-      <h>164</h>
+      <y>160</y>
+      <w>280</w>
+      <h>200</h>
     </coordinates>
     <panel_attributes>Façade BiLOCAL
 --
-employes: Map&lt;String, Employe&gt;
-sites: Map&lt;String, Site&gt;
-bureaux: Map&lt;String, Bureau&gt;
-
+- sites: Map&lt;String, Site&gt;
+- employes: Map&lt;String, Employe&gt;
+- affectations: Map&lt;String, Affectation&gt;
++ {static} MAX_PERMANENTS_PAR_BUREAU: int = 2
++ {static} MAX_NON_PERMANENTS_PAR_BUREAU: int = 6
 --
 ' Gestion employés
 + ajouterPermanent(id, nom, prenom, dateEmbauche, fonction): void
@@ -22,29 +23,33 @@ bureaux: Map&lt;String, Bureau&gt;
 + listerEmployes(): List&lt;String&gt;
 + listerEmployesPermanents(): List&lt;String&gt;
 + listerEmployesNonPermanents(): List&lt;String&gt;
-+ consulterEmploye(id): Employe
-+ changerNonPermanentVersPermanent(id, dateEmbauche, fonction): void
 --
-' Gestion bureaux
-+ creerBureau(id, site, typeBureau, nbPlacesFixes, nbPlacesPassage): Bureau
-+ modifierBureau(id, nbPlacesFixes, nbPlacesPassage): void
-+ changerTypeBureau(id, typeBureau): void
-+ listerBureaux(): List&lt;String&gt;
-+ listerBureauxParSite(siteId): List&lt;String&gt;
-+ listerBureauxParType(typeBureau): List&lt;String&gt;
+' Gestion sites et bureaux
++ ajouterSite(id, nom): void
++ getSite(id): Site
++ listerSites(): List&lt;String&gt;
++ ajouterBureauPermanent(idSite, idBureau, nbPlacesFixes, nbPlacesPassage): Bureau
++ ajouterBureauNonPermanent(idSite, idBureau, nbPlacesFixes, nbPlacesPassage): Bureau
++ listerBureaux(idSite): List&lt;String&gt;
 --
-' Gestion sites
-+ creerSite(id, nom, adresse): Site
-+ listerSites(): List&lt;String&gt;</panel_attributes>
+' Gestion affectations
++ affecterPlaceFixe(idEmploye, idPlace): Affectation
++ affecterPlacePassage(idEmploye, idPlace, dateDebut, dateFin): Affectation
++ libererPlace(idAffectation): void
+--
+' Consultation
++ consulterAffectations(idEmploye): List&lt;String&gt;
++ consulterDisponibilites(idBureau, date): List&lt;Place&gt;
++ listerDisponibilites(idBureau, date): List&lt;String&gt;</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>52</x>
-      <y>300</y>
-      <w>212</w>
-      <h>172</h>
+      <x>28</x>
+      <y>284</y>
+      <w>236</w>
+      <h>200</h>
     </coordinates>
     <panel_attributes>/Employé/
 --
@@ -66,13 +71,13 @@ bureaux: Map&lt;String, Bureau&gt;
 + getAffectations(): List&lt;Affectation&gt;
 --
 ' Opérations employé
-+ affecterPlaceFixe(place, date): Affectation
++ estManager(): boolean
++ affecterPlaceFixe(place, dateDebut): Affectation
 + affecterPlacePassage(place, dateDebut, dateFin): Affectation
 + libererPlacePassage(affectation): void
-+ consulterMesAffectations(): List&lt;Affectation&gt;
-+ consulterMesBureaux(): List&lt;Bureau&gt;
++ consulterMesAffectations(): List&lt;String&gt;
++ consulterMesBureaux(): List&lt;String&gt;
 + verifierDisponibilite(site, date): List&lt;Place&gt;
---
 + changerNonPermanentVersPermanent(dateEmbauche, fonction): void</panel_attributes>
     <additional_attributes/>
   </element>
@@ -121,8 +126,8 @@ TypePlace
     <coordinates>
       <x>336</x>
       <y>404</y>
-      <w>140</w>
-      <h>116</h>
+      <w>164</w>
+      <h>128</h>
     </coordinates>
     <panel_attributes>/Affectation/
 --
@@ -130,7 +135,7 @@ TypePlace
 - employe: Employe
 - place: Place
 - dateDebut: LocalDate
-- dateFin: Optional&lt;LocalDate&gt;
+- dateFin: LocalDate
 - dateAffectation: LocalDate
 --
 + getId(): String
@@ -142,16 +147,18 @@ TypePlace
 --
 + estActive(date): boolean
 + cloturerPeriode(dateFin): void
-+ verifierContraintesTemporelles(): boolean</panel_attributes>
++ modifierDateDebut(nouvelleDateDebut): void
++ modifierDateFin(nouvelleDateFin): void
++ verifierContraintesTemporelles(): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>128</x>
-      <y>116</y>
-      <w>140</w>
-      <h>80</h>
+      <x>96</x>
+      <y>112</y>
+      <w>156</w>
+      <h>104</h>
     </coordinates>
     <panel_attributes>/Site/
 --
@@ -159,20 +166,23 @@ TypePlace
 - nom: String
 - adresse: String
 - bureaux: List&lt;Bureau&gt;
+- {static} nbSitesCrees: int
+- {static} NB_SITES_MAX: int = 2
 --
 + getId(): String
 + getNom(): String
 + getAdresse(): String
 + getBureaux(): List&lt;Bureau&gt;
 + ajouterBureau(bureau): void
-+ getBureauxDisponibles(date): List&lt;Bureau&gt;</panel_attributes>
++ getBureauxDisponibles(date): List&lt;Bureau&gt;
++ {static} reinitialiserCompteur(): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>516</x>
-      <y>404</y>
+      <x>580</x>
+      <y>408</y>
       <w>164</w>
       <h>96</h>
     </coordinates>
@@ -197,10 +207,10 @@ TypePlace
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>608</x>
+      <x>660</x>
       <y>88</y>
-      <w>152</w>
-      <h>120</h>
+      <w>180</w>
+      <h>128</h>
     </coordinates>
     <panel_attributes>/Bureau/
 --
@@ -219,17 +229,18 @@ TypePlace
 + getSite(): Site
 --
 + modifierNombrePlaces(nbFixes, nbPassage): void
-+ changerTypeBureau(typeBureau): void
++ changerTypeBureau(nouveauType): void
 + getPlacesDisponibles(date, typePlace): List&lt;Place&gt;
-+ verifierContraintes(): boolean</panel_attributes>
++ verifierContraintes(): void
+- creerPlaces(): void</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>264</x>
-      <y>152</y>
-      <w>352</w>
+      <x>248</x>
+      <y>124</y>
+      <w>420</w>
       <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
@@ -238,7 +249,7 @@ m1=1
 m2=0..*
 
 contient</panel_attributes>
-    <additional_attributes>10.0;20.0;860.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;1030.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -258,39 +269,39 @@ possède &gt;</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>472</x>
-      <y>412</y>
-      <w>52</w>
+      <x>496</x>
+      <y>416</y>
+      <w>92</w>
       <h>20</h>
     </coordinates>
     <panel_attributes>lt=-
 m1=*
 m2=1
  occupe &gt;</panel_attributes>
-    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;210.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>304</x>
       <y>560</y>
-      <w>64</w>
+      <w>72</w>
       <h>32</h>
     </coordinates>
     <panel_attributes>&lt;&lt;enum&gt;&gt;
 TypeBureau
 --
-+PERMANENT
-+NON_PERMANENT
++PERMANENTS
++NON_PERMANENTS
 </panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>564</x>
+      <x>588</x>
       <y>192</y>
-      <w>52</w>
+      <w>80</w>
       <h>24</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
@@ -298,37 +309,37 @@ TypeBureau
 m2=0..*
 
 gère</panel_attributes>
-    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;180.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>188</x>
-      <y>192</y>
-      <w>132</w>
-      <h>68</h>
+      <x>156</x>
+      <y>212</y>
+      <w>164</w>
+      <h>48</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 
 m2=2
 
 gère</panel_attributes>
-    <additional_attributes>310.0;130.0;10.0;130.0;10.0;10.0</additional_attributes>
+    <additional_attributes>390.0;80.0;10.0;80.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>644</x>
-      <y>204</y>
-      <w>84</w>
-      <h>208</h>
+      <x>708</x>
+      <y>212</y>
+      <w>76</w>
+      <h>204</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 m1=1
 contient
 m2=1...6
 </panel_attributes>
-    <additional_attributes>140.0;10.0;140.0;360.0;10.0;360.0;10.0;500.0</additional_attributes>
+    <additional_attributes>120.0;10.0;120.0;340.0;10.0;340.0;10.0;490.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>

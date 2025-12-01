@@ -4,12 +4,12 @@
   <element>
     <id>UMLActor</id>
     <coordinates>
-      <x>25</x>
+      <x>35</x>
       <y>20</y>
-      <w>60</w>
+      <w>40</w>
       <h>55</h>
     </coordinates>
-    <panel_attributes>Administrateur</panel_attributes>
+    <panel_attributes>Manager</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
@@ -20,7 +20,7 @@
       <w>75</w>
       <h>15</h>
     </coordinates>
-    <panel_attributes>_:BeBiloc_</panel_attributes>
+    <panel_attributes>_:Bilocal_</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
@@ -70,14 +70,14 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>0</x>
+      <x>10</x>
       <y>80</y>
-      <w>215</w>
+      <w>200</w>
       <h>20</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 creerBureau(bureauid,siteId,typeBureau,nbFixes,nbPassage)</panel_attributes>
-    <additional_attributes>300.0;20.0;120.0;20.0</additional_attributes>
+    <additional_attributes>280.0;20.0;100.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -177,7 +177,7 @@ typeBureau = (FIXE || PERMANENT) ]</panel_attributes>
     <coordinates>
       <x>155</x>
       <y>135</y>
-      <w>235</w>
+      <w>225</w>
       <h>30</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
@@ -187,14 +187,14 @@ verifierContraintesBureau(typeBureau,nbFixes,nbPassage)</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>130</x>
+      <x>135</x>
       <y>165</y>
-      <w>215</w>
+      <w>205</w>
       <h>20</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 ajouterBureau(Bureauid,siteId,typeBureau,nbFixes,nbPassage)</panel_attributes>
-    <additional_attributes>360.0;20.0;60.0;20.0</additional_attributes>
+    <additional_attributes>350.0;20.0;50.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
